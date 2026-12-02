@@ -23,7 +23,7 @@ export const events = [
     publicRevealAt: "2026-10-18T00:00:00-04:00",
     eventEndsAt: "2026-10-21T18:00:00-04:00",
     rsvpUrl: "https://celestinecodeamor.com/majestic-ghostly-halloween-trick-or-treat-rsvp",
-    rsvpReminder: "RSVP to participate in the giveaway."
+    rsvpReminder: "RSVP to participate in the giveaway.",
     seasonCategory: "Autumn 2026 — Majestic Ghostly",
 
   },
@@ -39,7 +39,7 @@ export const events = [
     publicRevealAt: "2026-10-20T00:00:00-04:00",
     eventEndsAt: "2026-10-23T20:00:00-04:00",
     rsvpUrl: "https://celestinecodeamor.com/majestic-ghostly-halloween-trick-or-treat-rsvp",
-    rsvpReminder: "Remember to RSVP for giveaway participation."
+    rsvpReminder: "Remember to RSVP for giveaway participation.",
     seasonCategory: "Autumn 2026 — Majestic Ghostly",
 
   },
