@@ -55,7 +55,7 @@ export const events = [
     publicRevealAt: "2026-10-21T00:00:00-04:00",
     eventEndsAt: "2026-10-24T21:00:00-04:00",
     rsvpUrl: "https://celestinecodeamor.com/majestic-ghostly-halloween-trick-or-treat-rsvp",
-    rsvpReminder: "Check event registration details and RSVP if required."
+    rsvpReminder: "Check event registration details and RSVP if required.",
     seasonCategory: "Autumn 2026 — Majestic Ghostly",
 
   },
@@ -71,7 +71,7 @@ export const events = [
     publicRevealAt: "2026-10-27T00:00:00-04:00",
     eventEndsAt: "2026-10-30T21:00:00-04:00",
     rsvpUrl: "https://celestinecodeamor.com/majestic-ghostly-halloween-trick-or-treat-rsvp",
-    rsvpReminder: "Check event registration details and RSVP if required."
+    rsvpReminder: "Check event registration details and RSVP if required.",
     seasonCategory: "Autumn 2026 — Majestic Ghostly",
 
   },
@@ -87,7 +87,7 @@ export const events = [
     publicRevealAt: "2026-10-28T00:00:00-04:00",
     eventEndsAt: "2026-10-31T16:00:00-04:00",
     rsvpUrl:"https://celestinecodeamor.com/majestic-ghostly-halloween-trick-or-treat-rsvp",
-    rsvpReminder: "Check event registration details and RSVP if required."
+    rsvpReminder: "Check event registration details and RSVP if required.",
     seasonCategory: "Autumn 2026 — Majestic Ghostly",
 
   }
