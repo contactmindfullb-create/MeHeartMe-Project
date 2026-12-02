@@ -50,7 +50,20 @@
     .note { text-align: center; padding-bottom: 50px; }
     footer { background: var(--event-purple); text-align: center; padding: 26px 16px; font-size: .9rem; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+ 
+/* Latest Update Image */
+.latest-update-image {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 20px auto;
+  border-radius: 16px;
+  border: 2px solid var(--event-gold);
+  box-sizing: border-box;
+}
+
+   </style>
 </head>
 <body>
   <header class="site-header">
@@ -78,7 +91,10 @@
         <div class="small-label">Latest Me❤️Me Update</div>
         <time class="date" id="latestDate"></time>
         <h2 id="latest-heading"><span id="latestTitle">More discoveries are on the way!</span></h2>
-        <p id="latestMessage">We're preparing seasonal activities and stories. Explore Play, Watch, or our past adventures while we get ready.</p>
+        <img class="latest-update-image"
+  src="../assets/images/Christmas-Mystery-Theme.PNG"
+  alt="MeHeartMe Christmas Mysteries">
+        <p id="latestMessage">Something wonderful is taking shape this Christmas. Discover more mysteries, stories, and adventures with Me❤️Me.</p>
         <div id="dynamicMedia" class="media-frame" hidden>
           <iframe title="MeHeartMe latest video update" loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
