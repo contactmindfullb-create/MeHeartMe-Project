@@ -1,1 +1,37 @@
-.
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Autumn Equation | MeHeartMe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav aria-label="Site navigation">
+        <a href="../../">Back to Play</a>
+        <a href="../../../">Me❤️Me Home</a>
+    </nav>
+    <h1>The Autumn Equation</h1>
+</header>
+<main><section id="valley"><h2>Explore Autumn Valley</h2>
+<p>Visit the three locations in any order. Collect their treasures to restore the 
+    Great Seasonal Clock.</p>
+<div id="treasures" aria-live="polite"></div>
+<div class="map">
+<img src="assets/autumn-valley.png" alt="Autumn Valley: forest on the left, 
+    pumpkin patch below, clock in the center and windmill on the right.">
+<button class="spot forest" data-place="forest" aria-label="Visit Reversed Forest">🍃</button>
+<button class="spot pumpkin" data-place="pumpkin" aria-label="Visit Pumpkin Patch">🎃</button>
+<button class="spot windmill" data-place="windmill" aria-label="Visit Wandering Windmill">⚙️</button>
+<button class="spot clock" data-place="clock" aria-label="Great Seasonal Clock">🔒</button></div>
+<div id="destinations" class="destinations"></div><p id="notice" role="status"></p></section>
+<section id="location" hidden>
+<h2 id="location-title" tabindex="-1"></h2><p id="location-description"></p>
+<div id="challenge"></div><button id="return">Return to Autumn Valley</button>
+</section>
+</main>
+<script type="module" src="game.js">
+</script>
+</body>
+</html>
