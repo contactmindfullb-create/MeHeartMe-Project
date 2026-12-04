@@ -1,1 +1,11 @@
-.
+import {hasReward,clockUnlocked} from './progress.js';
+const places={pumpkin:{name:'Pumpkin Patch',reward:'Geometric Crystal',icon:'🎃',description:'Help restore the geometric patterns in the pumpkin patch.'},
+    forest:{name:'Reversed Forest',reward:'Seasonal Leaf',icon:'🍃',description:'Help the trees remember the correct order of the seasons.'},
+    windmill:{name:'Wandering Windmill',reward:'Golden Gear',icon:'⚙️',description:'Match the shapes on the windmill sails.'},
+    clock:{name:'Great Seasonal Clock',icon:'🕰️',description:'Install the treasures, restore the seasons and activate the clock.'}};
+const $=id=>document.getElementById(id);let lastButton=null;
+function render(){ $('treasures').replaceChildren();$('destinations').replaceChildren();
+    for(const [id,p] of Object.entries(places))
+    {if(p.reward){const t=document.createElement('span');t.className='treasure'+(hasReward(id)?' earned':'');t.textContent=(hasReward(id)?'✓ ':'◇ ')+p.reward;$('treasures').append(t)}const b=document.createElement('button');b.textContent=(id==='clock'&&!clockUnlocked()?'🔒':p.icon)+' '+p.name+(hasReward(id)?' ✓':'');b.addEventListener('click',()=>visit(id,b));$('destinations').append(b)}const c=document.querySelector('.spot.clock');c.textContent=clockUnlocked()?'🕰️':'🔒';c.setAttribute('aria-label',clockUnlocked()?'Visit Great Seasonal Clock':'Great Seasonal Clock, locked');}
+function visit(id,button){if(id==='clock'&&!clockUnlocked()){$('notice').textContent='Collect all three treasures to unlock the Great Seasonal Clock.';return}lastButton=button;$('notice').textContent='';$('valley').hidden=true;$('location').hidden=false;$('location-title').textContent=places[id].name;$('location-description').textContent=places[id].description;$('challenge').textContent='Challenge coming in the next development stage.';$('location-title').focus()}
+document.querySelectorAll('[data-place]').forEach(b=>b.addEventListener('click',()=>visit(b.dataset.place,b)));$('return').addEventListener('click',()=>{$('location').hidden=true;$('valley').hidden=false;lastButton?.focus()});render();
