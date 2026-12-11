@@ -78,7 +78,7 @@ window.MeHeartMeSeasonConfig = {
       name: "Christmas",
       image: "assets/images/Mhm-default-bg.PNG",
       overlay: "assets/images/mhm_christmas_wonderland_overlay.PNG",
-      countdownOverlay: "assets/images/whimsical_winter_snow_border.PNG",
+      countdownOverlay: "assets/images/whimsical_winter_snowflake_border.PNG",
       decoration: "❄️ ⭐ ❄️",
       colors: {
         night: "#203F61",
