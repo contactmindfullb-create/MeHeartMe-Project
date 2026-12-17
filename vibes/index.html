@@ -223,6 +223,9 @@
     footer strong {
       color: var(--pink);
     }
+  .listen { border: 0; }
+    .player-slot iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; margin-top: 12px; }
+    .player-slot p { font-size: 14px; color: var(--muted); }
   </style>
 </head>
 
@@ -240,6 +243,7 @@
     </h1>
 
     <p class="subtitle">Find Your Rhythm</p>
+    <p class="tagline">A music discovery space for teens ages 13–17. Younger listeners are encouraged to explore with a parent or caregiver.</p>
 
     <p class="tagline">
       Your music. Your vibe. Your rhythm.
@@ -298,12 +302,7 @@
             Reflection · Searching for meaning
           </p>
 
-          <a class="listen"
-             href="https://www.youtube.com/results?search_query=SZA+Saturn+official+audio"
-             target="_blank"
-             rel="noopener noreferrer">
-            ▶ Find song
-          </a>
+          <div class="player-slot"></div>
         </article>
 
         <article class="song" data-genre="pop rnb">
@@ -320,12 +319,7 @@
             Self-worth · Perspective
           </p>
 
-          <a class="listen"
-             href="https://www.youtube.com/results?search_query=SZA+Justin+Timberlake+The+Other+Side+official+audio"
-             target="_blank"
-             rel="noopener noreferrer">
-            ▶ Find song
-          </a>
+          <div class="player-slot"></div>
         </article>
 
       </div>
@@ -409,6 +403,48 @@
   </footer>
 
   <script>
+    // Deferred playback. Unconfirmed recordings remain unavailable.
+    const videoIds = {"The Other Side":"C5RrNaCfUXE"};
+    let activeSlot = null;
+    function closePlayer() {
+      if (activeSlot) {
+        const slot = activeSlot;
+        activeSlot = null;
+        renderPlayer(slot, slot.dataset.title);
+      }
+    }
+    function renderPlayer(slot, title) {
+      slot.dataset.title = title;
+      slot.replaceChildren();
+      const id = videoIds[title];
+      const notice = document.createElement("p");
+      notice.textContent = id ? "Loading this music player connects you to YouTube, which may process information and display advertisements or recommendations." : "Recording verification in progress. Playback coming soon.";
+      slot.append(notice);
+      if (!id) return;
+      const load = document.createElement("button");
+      load.type = "button";
+      load.className = "listen";
+      load.textContent = "Load music player";
+      load.addEventListener("click", () => {
+        closePlayer();
+        const frame = document.createElement("iframe");
+        frame.title = title + " — YouTube music player";
+        frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=0&rel=0";
+        frame.allow = "encrypted-media; fullscreen; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "listen";
+        close.textContent = "Close player";
+        close.addEventListener("click", () => { closePlayer(); slot.querySelector("button")?.focus(); });
+        slot.replaceChildren(notice, frame, close);
+        activeSlot = slot;
+        close.focus();
+      });
+      slot.append(load);
+    }
+    document.querySelectorAll(".song").forEach(song => renderPlayer(song.querySelector(".player-slot"), song.querySelector("h3").textContent.trim()));
     // Genre filtering
 
     const filters = document.querySelectorAll(".filter");
@@ -418,6 +454,7 @@
 
     filters.forEach(button => {
       button.addEventListener("click", () => {
+        closePlayer();
         const selected = button.dataset.filter;
 
         filters.forEach(item => {
@@ -513,6 +550,7 @@
       document.getElementById("surprise-song");
 
     revealButton.addEventListener("click", () => {
+      closePlayer();
       const song = nextClassic();
 
       const heading = document.createElement("h3");
@@ -527,23 +565,10 @@
       theme.className = "theme";
       theme.textContent = song.theme;
 
-      const link = document.createElement("a");
-      link.className = "listen";
-
-      link.href =
-        "https://www.youtube.com/results?search_query=" +
-        encodeURIComponent(
-          song.artist + " " +
-          song.title + " official audio"
-        );
-
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "▶ Find song";
-
-      surpriseSong.replaceChildren(
-        heading, artist, theme, link
-      );
+      const slot = document.createElement("div");
+      slot.className = "player-slot";
+      renderPlayer(slot, song.title);
+      surpriseSong.replaceChildren(heading, artist, theme, slot);
 
       surpriseSong.hidden = false;
 
