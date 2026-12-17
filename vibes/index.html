@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#171221">
+
+  <title>Me❤️Me Vibes | Find Your Rhythm</title>
+
+  <style>
+    :root {
+      --background: #171221;
+      --surface: #251d32;
+      --pink: #ed9acb;
+      --purple: #bca4f4;
+      --white: #fffaf4;
+      --muted: #c5b9d1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 18px 6%;
+      border-bottom: 1px solid #ffffff15;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px;
+      background:
+        radial-gradient(
+          ellipse at top,
+          #65365d,
+          transparent 70%
+        ),
+        linear-gradient(145deg, #30203f, #171221);
+    }
+
+    .headphones {
+      font-size: 52px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 8vw, 65px);
+      line-height: 1.2;
+      margin: 15px 0 8px;
+    }
+
+    .vibes {
+      color: var(--pink);
+    }
+
+    .subtitle {
+      color: var(--purple);
+      font-size: 25px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 25px 20px 50px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .filter {
+      border: 1px solid #ffffff25;
+      border-radius: 30px;
+      background: var(--surface);
+      color: var(--white);
+      padding: 10px 22px;
+    }
+
+    .filter.active {
+      background: var(--pink);
+      color: #171221;
+      border-color: var(--pink);
+      font-weight: bold;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .song {
+      background: var(--surface);
+      border: 1px solid #ffffff10;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .song-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .song h3 {
+      margin: 5px 0;
+      font-size: 21px;
+    }
+
+    .artist {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .theme {
+      color: var(--purple);
+      font-size: 14px;
+    }
+
+    .listen {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 20px;
+      background: #ffffff12;
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 14px;
+    }
+
+    .listen:hover {
+      background: var(--pink);
+      color: var(--background);
+    }
+
+    .surprise {
+      margin-top: 40px;
+      padding: 30px 20px;
+      text-align: center;
+      border: 1px solid #d5b77b60;
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, #392e4a, #251d32);
+    }
+
+    .gift {
+      font-size: 48px;
+    }
+
+    .reveal {
+      background: #e5c58b;
+      color: #241c2b;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 25px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    #surprise-song {
+      margin-top: 20px;
+    }
+
+    #empty-message {
+      color: var(--muted);
+      padding: 15px 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid #ffffff15;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--pink);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    Me❤️Me
+  </header>
+
+  <section class="hero">
+    <div class="headphones" aria-hidden="true">🎧</div>
+
+    <h1>
+      Me❤️Me <span class="vibes">Vibes</span>
+    </h1>
+
+    <p class="subtitle">Find Your Rhythm</p>
+
+    <p class="tagline">
+      Your music. Your mood. Your rhythm.
+    </p>
+  </section>
+
+  <main>
+
+    <section aria-labelledby="music-heading">
+
+      <h2 id="music-heading">Explore Your Sound</h2>
+
+      <p class="description">
+        Discover music that speaks to you.
+        Explore different sounds, emotions
+        and perspectives.
+      </p>
+
+      <div class="filters" aria-label="Music genres">
+        <button class="filter active"
+                data-filter="all"
+                aria-pressed="true">
+          All
+        </button>
+
+        <button class="filter"
+                data-filter="rnb"
+                aria-pressed="false">
+          R&amp;B
+        </button>
+
+        <button class="filter"
+                data-filter="hiphop"
+                aria-pressed="false">
+          Hip-Hop
+        </button>
+
+        <button class="filter"
+                data-filter="pop"
+                aria-pressed="false">
+          Pop
+        </button>
+      </div>
+
+      <div class="song-grid" id="song-grid">
+
+        <article class="song" data-genre="rnb">
+          <div class="song-icon"
+               aria-hidden="true">🪐</div>
+
+          <h3>Saturn</h3>
+
+          <p class="artist">SZA · 2024</p>
+
+          <p class="theme">
+            Reflection · Searching for meaning
+          </p>
+
+          <a class="listen"
+             href="https://www.youtube.com/results?search_query=SZA+Saturn+official+audio"
+             target="_blank"
+             rel="noopener noreferrer">
+            ▶ Find song
+          </a>
+        </article>
+
+        <article class="song" data-genre="pop rnb">
+          <div class="song-icon"
+               aria-hidden="true">✨</div>
+
+          <h3>The Other Side</h3>
+
+          <p class="artist">
+            SZA &amp; Justin Timberlake · 2020
+          </p>
+
+          <p class="theme">
+            Self-worth · Perspective
+          </p>
+
+          <a class="listen"
+             href="https://www.youtube.com/results?search_query=SZA+Justin+Timberlake+The+Other+Side+official+audio"
+             target="_blank"
+             rel="noopener noreferrer">
+            ▶ Find song
+          </a>
+        </article>
+
+      </div>
+
+      <p id="empty-message" hidden>
+        More music is coming soon.
+        Check back for new discoveries!
+      </p>
+
+    </section>
+
+    <section class="surprise"
+             aria-labelledby="surprise-heading">
+
+      <div class="gift" aria-hidden="true">🎁</div>
+
+      <h2 id="surprise-heading">
+        A Little Christmas Surprise
+      </h2>
+
+      <p class="description">
+        Good music never gets old.
+        Unwrap a timeless tune and
+        discover something different.
+      </p>
+
+      <button class="reveal" id="reveal-button">
+        Unwrap Your Surprise
+      </button>
+
+      <div id="surprise-song"
+           aria-live="polite"
+           hidden>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Me❤️Me Vibes</strong>
+
+    <p>
+      Be yourself. Find your sound.
+      Love who you are.
+    </p>
+
+    <p>
+      Music belongs to its respective
+      artists and rights holders.
+    </p>
+
+    <p>&copy; 2026 MeHeartMe</p>
+  </footer>
+
+  <script>
+    // Genre filtering
+
+    const filters = document.querySelectorAll(".filter");
+    const songs = document.querySelectorAll(".song");
+    const emptyMessage =
+      document.getElementById("empty-message");
+
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+
+        filters.forEach(item => {
+          const active = item === button;
+
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", active);
+        });
+
+        let visibleCount = 0;
+
+        songs.forEach(song => {
+          const genres = song.dataset.genre.split(" ");
+
+          const visible =
+            selected === "all" ||
+            genres.includes(selected);
+
+          song.hidden = !visible;
+
+          if (visible) visibleCount++;
+        });
+
+        emptyMessage.hidden = visibleCount !== 0;
+      });
+    });
+
+    // Oldies but Goodies collection
+
+    const classics = [
+      {
+        title: "Don't Worry, Be Happy",
+        artist: "Bobby McFerrin",
+        year: 1988,
+        theme: "Optimism and perspective"
+      },
+      {
+        title: "The Sign",
+        artist: "Ace of Base",
+        year: 1993,
+        theme: "Self-realization and independence"
+      },
+      {
+        title: "You Gotta Be",
+        artist: "Des'ree",
+        year: 1994,
+        theme: "Courage and self-confidence"
+      },
+      {
+        title: "I Don't Want to Miss a Thing",
+        artist: "Aerosmith",
+        year: 1998,
+        theme: "Love and appreciation"
+      },
+      {
+        title: "Iris",
+        artist: "Goo Goo Dolls",
+        year: 1998,
+        theme: "Vulnerability and acceptance"
+      },
+      {
+        title: "Crash and Burn",
+        artist: "Savage Garden",
+        year: 1999,
+        theme: "Reassurance and emotional support"
+      }
+    ];
+
+    // Shuffle the surprises so all six
+    // can be discovered without repeats.
+
+    let remaining = [];
+
+    function nextClassic() {
+      if (remaining.length === 0) {
+        remaining = [...classics];
+
+        for (let i = remaining.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+
+          [remaining[i], remaining[j]] =
+            [remaining[j], remaining[i]];
+        }
+      }
+
+      return remaining.pop();
+    }
+
+    const revealButton =
+      document.getElementById("reveal-button");
+
+    const surpriseSong =
+      document.getElementById("surprise-song");
+
+    revealButton.addEventListener("click", () => {
+      const song = nextClassic();
+
+      const heading = document.createElement("h3");
+      heading.textContent = song.title;
+
+      const artist = document.createElement("p");
+      artist.className = "artist";
+      artist.textContent =
+        song.artist + " · " + song.year;
+
+      const theme = document.createElement("p");
+      theme.className = "theme";
+      theme.textContent = song.theme;
+
+      const link = document.createElement("a");
+      link.className = "listen";
+
+      link.href =
+        "https://www.youtube.com/results?search_query=" +
+        encodeURIComponent(
+          song.artist + " " +
+          song.title + " official audio"
+        );
+
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "▶ Find song";
+
+      surpriseSong.replaceChildren(
+        heading, artist, theme, link
+      );
+
+      surpriseSong.hidden = false;
+
+      revealButton.textContent =
+        "Discover Another Surprise";
+    });
+  </script>
+
+</body>
+</html>
