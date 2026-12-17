@@ -286,6 +286,7 @@
                 aria-pressed="false">
           Pop
         </button>
+        <button class="filter" data-filter="anime" aria-pressed="false">Anime</button>
       </div>
 
       <div class="song-grid" id="song-grid">
@@ -319,6 +320,30 @@
             Self-worth · Perspective
           </p>
 
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="anime">
+          <div class="song-icon" aria-hidden="true">🌸</div>
+          <h3>Suzume</h3>
+          <p class="artist">RADWIMPS ft. Toaka</p>
+          <p class="theme">Suzume</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="anime">
+          <div class="song-icon" aria-hidden="true">✨</div>
+          <h3>Mixed Nuts</h3>
+          <p class="artist">Official HIGE DANdism</p>
+          <p class="theme">Spy × Family</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="anime">
+          <div class="song-icon" aria-hidden="true">⚡</div>
+          <h3>Bling-Bang-Bang-Born</h3>
+          <p class="artist">Creepy Nuts</p>
+          <p class="theme">MASHLE: MAGIC AND MUSCLES</p>
           <div class="player-slot"></div>
         </article>
 
@@ -404,7 +429,7 @@
 
   <script>
     // Deferred playback. Unconfirmed recordings remain unavailable.
-    const videoIds = {"The Other Side":"C5RrNaCfUXE"};
+    const videoIds = {"The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y"};
     let activeSlot = null;
     function closePlayer() {
       if (activeSlot) {
