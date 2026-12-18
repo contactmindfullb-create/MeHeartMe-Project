@@ -411,6 +411,22 @@
           <div class="player-slot"></div>
         </article>
 
+        <article class="song" data-genre="rnb">
+          <div class="song-icon" aria-hidden="true">🎵</div>
+          <h3>Better</h3>
+          <p class="artist">Khalid</p>
+          <p class="theme">Romantic connection</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="rnb">
+          <div class="song-icon" aria-hidden="true">🎵</div>
+          <h3>Count on Me</h3>
+          <p class="artist">Bruno Mars</p>
+          <p class="theme">Friendship · Dependability</p>
+          <div class="player-slot"></div>
+        </article>
+
       </div>
 
       <p id="empty-message" hidden>
@@ -493,7 +509,7 @@
 
   <script>
     // Deferred playback. Unconfirmed recordings remain unavailable.
-    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w"};
+    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c"};
     let activeSlot = null;
     function closePlayer() {
       if (activeSlot) {
