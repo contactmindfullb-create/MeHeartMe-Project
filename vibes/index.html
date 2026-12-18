@@ -363,6 +363,38 @@
           <div class="player-slot"></div>
         </article>
 
+        <article class="song" data-genre="hiphop">
+          <div class="song-icon" aria-hidden="true">🎤</div>
+          <h3>Rain On Me</h3>
+          <p class="artist">Hulvey &amp; Alex Jean</p>
+          <p class="theme">Faith · Growth</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="hiphop">
+          <div class="song-icon" aria-hidden="true">🎤</div>
+          <h3>War</h3>
+          <p class="artist">Caleb Gordon</p>
+          <p class="theme">Faith · Resilience</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="pop">
+          <div class="song-icon" aria-hidden="true">✨</div>
+          <h3>Golden</h3>
+          <p class="artist">HUNTR/X</p>
+          <p class="theme">Confidence · Identity</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="pop">
+          <div class="song-icon" aria-hidden="true">✨</div>
+          <h3>Reborn</h3>
+          <p class="artist">Miley Cyrus</p>
+          <p class="theme">Reflection · Renewal</p>
+          <div class="player-slot"></div>
+        </article>
+
       </div>
 
       <p id="empty-message" hidden>
@@ -445,7 +477,7 @@
 
   <script>
     // Deferred playback. Unconfirmed recordings remain unavailable.
-    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY"};
+    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24"};
     let activeSlot = null;
     function closePlayer() {
       if (activeSlot) {
