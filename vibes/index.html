@@ -451,6 +451,30 @@
           <div class="player-slot"></div>
         </article>
 
+        <article class="song" data-genre="anime">
+          <div class="song-icon" aria-hidden="true">✨</div>
+          <h3>Great Days</h3>
+          <p class="artist">Karen Aoki &amp; Daisuke Hasegawa</p>
+          <p class="theme">JoJo’s Bizarre Adventure</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="anime">
+          <div class="song-icon" aria-hidden="true">✨</div>
+          <h3>Comedy</h3>
+          <p class="artist">Gen Hoshino</p>
+          <p class="theme">Spy × Family</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="anime">
+          <div class="song-icon" aria-hidden="true">✨</div>
+          <h3>Gurenge</h3>
+          <p class="artist">LiSA</p>
+          <p class="theme">Demon Slayer</p>
+          <div class="player-slot"></div>
+        </article>
+
       </div>
 
       <p id="empty-message" hidden>
@@ -533,7 +557,7 @@
 
   <script>
     // Deferred playback. Unconfirmed recordings remain unavailable.
-    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c","Counting Stars":"hT_nvWreIhg","Believer":"7wtfhZwyrcc","Best Day of My Life":"Y66j_BUCBMY"};
+    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c","Counting Stars":"hT_nvWreIhg","Believer":"7wtfhZwyrcc","Best Day of My Life":"Y66j_BUCBMY","Great Days":"UztXN2rKQNc","Comedy":"D_Oyplmhhv0","Gurenge":"x1FV6IrjZCY"};
     let activeSlot = null;
     function closePlayer() {
       if (activeSlot) {
