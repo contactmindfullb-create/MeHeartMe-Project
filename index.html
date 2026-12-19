@@ -755,10 +755,8 @@ document.getElementById("next-transmission").textContent =
 
         if (distance <= 0) {
 
-          document.getElementById("days").textContent = "00";
-          document.getElementById("hours").textContent = "00";
-          document.getElementById("minutes").textContent = "00";
-          document.getElementById("seconds").textContent = "00";
+          countdownContainer.style.display = "none";
+          clearInterval(countdownInterval);
 
           return;
 
@@ -802,9 +800,8 @@ document.getElementById("next-transmission").textContent =
       }
 
 
+      const countdownInterval = setInterval(updateCountdown, 1000);
       updateCountdown();
-
-      setInterval(updateCountdown, 1000);
 
     }
 
