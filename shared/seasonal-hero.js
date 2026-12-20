@@ -240,6 +240,9 @@ if (!stage) {
 
   applySeason();
 
+  // The homepage announcement calendar signals the Eastern date rollover.
+  document.addEventListener("meheartme-announcement-day", applySeason);
+
   // Recheck periodically if a visitor leaves the page open.
   setInterval(applySeason, 60 * 60 * 1000);
 
