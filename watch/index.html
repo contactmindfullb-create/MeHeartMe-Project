@@ -1132,6 +1132,14 @@ button:focus-visible {
   }
 }
 
+  /* Date-gated shows only; existing Watch content is unchanged. */
+[data-scheduled-media][hidden],
+#scheduled-watch-releases [hidden] { display: none !important; }
+.scheduled-episode { background: var(--event-purple); color: var(--season-text); border-color: var(--event-gold); }
+.scheduled-episode h3 { color: var(--season-text); overflow-wrap: anywhere; }
+.scheduled-video-notice { color: var(--season-text) !important; margin-bottom: 14px !important; }
+.scheduled-episode .watch-button { font: inherit; font-weight: 900; border: 0; cursor: pointer; margin: 0 0 14px; }
+
   </style>
 
 </head>
@@ -1751,6 +1759,15 @@ button:focus-visible {
     </section>
 
 
+<!-- New shows appear here only when explicitly enabled and their date arrives. -->
+<section class="section" id="scheduled-watch-releases" aria-labelledby="scheduled-watch-heading" data-scheduled-media hidden>
+  <div class="section-heading">
+    <div class="section-label mono">NEW RELEASES</div>
+    <h2 id="scheduled-watch-heading">New Episodes &amp; Specials</h2>
+  </div>
+  <div class="coming-soon" data-release-list></div>
+</section>
+
 <!-- COLOR WITH ME VIDEO COLLECTION -->
 <section class="section" id="color-with-me">
 
@@ -1900,6 +1917,9 @@ button:focus-visible {
 <script src="../shared/seasonal-hero-config.js"></script>
 <script src="../shared/seasonal-hero.js"></script>
 
+<!-- Scheduled media: only approved, released entries display in the new section. -->
+<script src="../shared/media-release-config.js?v=20261219"></script>
+<script src="../shared/media-release.js?v=20261219"></script>
 </body>
 
 </html>
