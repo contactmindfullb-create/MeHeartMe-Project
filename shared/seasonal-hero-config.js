@@ -11,7 +11,7 @@ window.MeHeartMeSeasonConfig = {
       "end": "01-18",
       "name": "Winter / New Year",
       "image": "assets/images/new-year.PNG",
-      "overlay": "assets/images/whimsical_fireworks_and_star_border.PNG",
+      "countdownOverlay": "assets/images/whimsical_fireworks_and_star_border.PNG",
       "decoration": "✨ ❄️ ✨",
       "colors": {
         "night": "#101723",
@@ -27,7 +27,7 @@ window.MeHeartMeSeasonConfig = {
       "end": "02-15",
       "name": "Valentine's Pink & Red",
       "image": "assets/images/valentine-hero.PNG",
-      "overlay": "assets/images/whimsical_valentine_cupid_frame.PNG",
+      "countdownOverlay": "assets/images/whimsical_valentine_cupid_frame.PNG",
       "decoration": "❤️ 💗 ❤️",
       "colors": {
         "night": "#541A33",
@@ -42,8 +42,8 @@ window.MeHeartMeSeasonConfig = {
       "start": "02-15",
       "end": "03-01",
       "name": "Winter to Spring",
-      "image": "assets/images/Mhm-default-bg.PNG",
-      "overlay": "assets/images/whimsical_fern_sparkle_frame.PNG",
+      "image": "assets/images/easter-magicid.PNG",
+      "countdownOverlay": "assets/images/whimsical_fern_sparkle_frame.PNG",
       "decoration": "🌷 ✨ 🌱",
       "colors": {
         "night": "#2A4652",
@@ -59,7 +59,7 @@ window.MeHeartMeSeasonConfig = {
       "end": "03-29",
       "name": "Easter Pastels & Grass Green",
       "image": "assets/images/hero-easter-garden.PNG",
-      "overlay": "assets/images/whimsical_easter_egg_frame.PNG",
+      "countdownOverlay": "assets/images/whimsical_easter_egg_frame.PNG",
       "decoration": "🥚 🌷 🥚",
       "colors": {
         "night": "#284A3A",
@@ -74,8 +74,8 @@ window.MeHeartMeSeasonConfig = {
       "start": "03-29",
       "end": "04-12",
       "name": "Spring Green",
-      "image": "assets/images/Mhm-default-bg.PNG",
-      "overlay": "assets/images/whimsical_fern_sparkle_frame.PNG",
+      "image": "assets/images/easter-magicod.PNG",
+      "countdownOverlay": "assets/images/whimsical_fern_sparkle_frame.PNG",
       "decoration": "🌿 🌸 🌿",
       "colors": {
         "night": "#244E3A",
@@ -106,7 +106,7 @@ window.MeHeartMeSeasonConfig = {
       "end": "06-01",
       "name": "Spring to Summer",
       "image": "assets/images/summerfun-hero.PNG",
-      "overlay": "assets/images/whimsical_summer_fun_frame.PNG",
+      "countdownOverlay": "assets/images/whimsical_summer_fun_frame.PNG",
       "decoration": "🌼 ☀️ 🌿",
       "colors": {
         "night": "#1E4B62",
@@ -122,7 +122,7 @@ window.MeHeartMeSeasonConfig = {
       "end": "07-16",
       "name": "Summer Sky & Sunshine",
       "image": "assets/images/summerfun-hero.PNG",
-      "overlay": "assets/images/whimsical_summer_fun_frame.PNG",
+      "countdownOverlay": "assets/images/whimsical_summer_fun_frame.PNG",
       "decoration": "☀️ 🌿 ☀️",
       "colors": {
         "night": "#16465F",
@@ -138,7 +138,7 @@ window.MeHeartMeSeasonConfig = {
       "end": "08-22",
       "name": "Back to School Sky Blue",
       "image": "assets/images/bts-hero.PNG",
-      "overlay": "assets/images/back_to_school_frame.PNG",
+      "countdownOverlay": "assets/images/back_to_school_frame.PNG",
       "decoration": "✏️ 📚 ✏️",
       "colors": {
         "night": "#19202D",
@@ -154,7 +154,7 @@ window.MeHeartMeSeasonConfig = {
       "end": "09-19",
       "name": "Back to School → Autumn",
       "image": "assets/images/bts-hero.PNG",
-      "overlay": "assets/images/back_to_school_frame.PNG",
+      "countdownOverlay": "assets/images/back_to_school_frame.PNG",
       "decoration": "📚 ✨ 🍂",
       "colors": {
         "night": "#26213D",
@@ -170,7 +170,7 @@ window.MeHeartMeSeasonConfig = {
       "end": "11-01",
       "name": "Halloween Deep Purple",
       "image": "assets/images/majestic-ghostly-banner.jpeg.png",
-      "overlay": "assets/images/autumn_leaves_storybook_frame.PNG",
+      "countdownOverlay": "assets/images/autumn_leaves_storybook_frame.PNG",
       "decoration": "🎃 ✨ 🎃",
       "colors": {
         "night": "#21122E",
