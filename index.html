@@ -96,6 +96,9 @@
     }
 
 
+/* Scheduled media is hidden until the date check passes. */
+[data-scheduled-media][hidden] { display: none !important; }
+
 /* ---------- CHRISTMAS PREVIEW ---------- */
 
 .christmas-preview {
@@ -133,6 +136,26 @@
   margin: 1rem auto 0;
 }
 
+.christmas-preview-poster {
+  max-width: 900px;
+  margin: 1rem auto 0;
+  padding: 24px 12px;
+  background: #101d35;
+  border-radius: 16px;
+}
+.christmas-load-video {
+  cursor: pointer;
+  border: 0;
+  background: #e4eaf5;
+  color: #112744;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font: inherit;
+  font-weight: bold;
+}
+.christmas-load-video:focus-visible { outline: 3px solid #c0cad6; outline-offset: 4px; }
+.christmas-preview .christmas-video-notice { font-size: 0.85rem; margin-top: 12px; }
+.christmas-video[hidden] { display: none !important; }
 .christmas-video iframe {
   display: block;
   width: 100%;
@@ -499,6 +522,13 @@
   display: none;
 }
 
+/* Seasonal countdown: hidden until the approved release window. */
+#countdown-container[hidden], #countdown-numbers[hidden], #announcement-details[hidden] { display: none !important; }
+#countdown-container .announcement-date,
+#countdown-container .announcement-details { position: relative; z-index: 2; max-width: 620px; margin: 12px auto; }
+#countdown-container .announcement-date { font-size: 0.85rem; }
+#countdown-container .announcement-details { padding: 10px 12px; background: var(--event-purple); border-radius: 10px; }
+
 /* Seasonal countdown illustrated frame */
 
 #countdown-container {
@@ -591,31 +621,21 @@
       </p>
 
     </section>
-<section class="christmas-preview" aria-labelledby="christmas-heading">
+<section id="christmas-preview" class="christmas-preview" aria-labelledby="christmas-heading" data-scheduled-media hidden>
 
   <h2 id="christmas-heading">✨ A Little Christmas Wonder…</h2>
 
   <p>Take a peek at the adventures we're creating at Me❤️Me.</p>
 
-  <div class="christmas-video">
-
-    <iframe
-
-      src="https://www.youtube-nocookie.com/embed/Tv-M7FzGvgY"
-
-      title="Me❤️Me Christmas Mystery Box teaser"
-
-      loading="lazy"
-
-      allow="encrypted-media; picture-in-picture; fullscreen"
-
-      referrerpolicy="strict-origin-when-cross-origin"
-
-      allowfullscreen>
-
-    </iframe>
-
-  </div>
+  <template>
+    <div class="christmas-preview-player" data-video-id="Tv-M7FzGvgY" data-video-title="Me❤️Me Christmas Mystery Box teaser">
+      <div class="christmas-preview-poster">
+        <button class="christmas-load-video" type="button" aria-controls="christmas-preview-video" aria-expanded="false">Load Christmas video</button>
+        <p class="christmas-video-notice">YouTube may process data and show recommendations or ads when you load the player.</p>
+      </div>
+      <div class="christmas-video" id="christmas-preview-video" hidden></div>
+    </div>
+  </template>
 
 </section>
 
@@ -644,16 +664,15 @@
 
 
 
-      <div id="countdown-container">
+      <div id="countdown-container" hidden>
 
-        <div class="countdown-title">
-          SOMETHING EXCITING IS COMING!
-        </div>
+        <div class="countdown-title" id="countdown-title" aria-live="polite"></div>
+        <p id="announcement-date" class="announcement-date"></p>
 
-        <div class="countdown">
+        <div class="countdown" id="countdown-numbers" aria-live="off" hidden>
 
           <div class="time-box">
-            <span class="time-number" id="days">21</span>
+            <span class="time-number" id="days">00</span>
             <span class="time-label">DAYS</span>
           </div>
 
@@ -674,6 +693,7 @@
 
         </div>
 
+        <p id="announcement-details" class="announcement-details" aria-live="polite" hidden></p>
       </div>
 
 
@@ -759,17 +779,7 @@
 
   <script>
 
-    /*
-      ==========================================
-      EVENT SETTINGS
-      ==========================================
-
-      This is the section we'll edit for future
-      events.
-
-      Set countdownEnabled to false if you want
-      the countdown completely removed.
-    */
+    /* Existing signal tracker settings (independent of announcements). */
 
 const trackerSettings = {
   signalStatus: "TRANSITIONING",
@@ -790,105 +800,22 @@ document.getElementById("visitors-detected").textContent =
 document.getElementById("next-transmission").textContent =
   trackerSettings.nextTransmission;
   
-    const eventSettings = {
-
-      countdownEnabled: true,
-
-      /*
-        For our first test, the countdown starts
-        at 3 weeks and 4 days from the moment
-        this version loads.
-
-        We'll replace this with the actual event
-        date once we're ready.
-      */
-
-       eventDate: "2026-12-19T12:00:00"
-
-    };
-
-
-    const countdownContainer =
-      document.getElementById("countdown-container");
-
-
-    if (!eventSettings.countdownEnabled) {
-
-      countdownContainer.style.display = "none";
-
-    } else {
-
-      const targetDate =
-  new Date(eventSettings.eventDate).getTime();
-
-      function updateCountdown() {
-
-        const now = new Date().getTime();
-
-        const distance = targetDate - now;
-
-
-        if (distance <= 0) {
-
-          countdownContainer.style.display = "none";
-          clearInterval(countdownInterval);
-
-          return;
-
-        }
-
-
-        const days =
-          Math.floor(distance / (1000 * 60 * 60 * 24));
-
-        const hours =
-          Math.floor(
-            (distance % (1000 * 60 * 60 * 24)) /
-            (1000 * 60 * 60)
-          );
-
-        const minutes =
-          Math.floor(
-            (distance % (1000 * 60 * 60)) /
-            (1000 * 60)
-          );
-
-        const seconds =
-          Math.floor(
-            (distance % (1000 * 60)) /
-            1000
-          );
-
-
-        document.getElementById("days").textContent =
-          String(days).padStart(2, "0");
-
-        document.getElementById("hours").textContent =
-          String(hours).padStart(2, "0");
-
-        document.getElementById("minutes").textContent =
-          String(minutes).padStart(2, "0");
-
-        document.getElementById("seconds").textContent =
-          String(seconds).padStart(2, "0");
-
-      }
-
-
-      const countdownInterval = setInterval(updateCountdown, 1000);
-      updateCountdown();
-
-    }
-
   </script>
   
 
  <script src="./shared/reading-levels.js" defer></script>
 
 
+<!-- Recurring announcement calendar — independent from the visual season and Watch. -->
+<script src="./shared/announcement-config.js?v=20261220"></script>
+<script src="./shared/announcement-calendar.js?v=20261220"></script>
+
 <!-- MeHeartMe Automated Seasonal Colors -->
 <script src="./shared/seasonal-hero-config.js"></script>
 <script src="./shared/seasonal-hero.js"></script>
 
+<!-- Scheduled media: independent from the seasonal colors and countdown. -->
+<script src="./shared/media-release-config.js?v=20261219"></script>
+<script src="./shared/media-release.js?v=20261219"></script>
 </body>
 </html>
