@@ -1,113 +1,14 @@
-
-/* MeHeartMe Seasonal Colors — Schedule v1.0 */
+/* MeHeartMe Seasonal Colors — Recurring Annual Schedule v2.0
+   All start/end values are MM-DD in America/New_York. End dates are exclusive.
+   Cross-year windows (e.g. 12-26 to 01-02) repeat automatically.
+   Independent event countdowns remain in their existing year-specific schedule. */
 
 window.MeHeartMeSeasonConfig = {
-  timezone: "America/New_York",
-
-  stages: [
+  "timezone": "America/New_York",
+  "stages": [
     {
-      start: "2026-11-02",
-      end: "2026-11-09",
-      name: "Warm Harvest",
-      image: "assets/images/mhm-xmhero.PNG",
-      countdownOverlay: "assets/images/autumn_leaves_storybook_frame.PNG",
-      decoration: "🍂 🍁 🍂",
-      colors: {
-        night: "#392C34",
-        panel: "#754A43",
-        gold: "#FFD83D",
-        button: "#A64F26",
-        buttonText: "#FFFFFF",
-        text: "#FFF8ED"
-      }
-    },
-    {
-      start: "2026-11-09",
-      end: "2026-11-16",
-      name: "Harvest Gathering",
-      image: "assets/images/Mhm-default-bg.PNG",
-      overlay: "assets/images/mhm_harvest_gathering_overlay.PNG",
-     countdownOverlay:"assets/images/autumn_leaves_storybook_frame.PNG",
-      decoration: "🍁 🍂 🍁",
-      colors: {
-        night: "#473B3A",
-        panel: "#936C58",
-        gold: "#FFD83D",
-        button: "#84432D",
-        buttonText: "#FFFFFF",
-        text: "#FFF8ED"
-      }
-    },
-    {
-      start: "2026-11-16",
-      end: "2026-11-23",
-      name: "First Winter Hints",
-      image: "assets/images/Mhm-default-bg.PNG",
-      overlay: "assets/images/mhm_holiday_magic_overlay.PNG",
-      countdownOverlay: "assets/images/whimsical_fern_sparkle_frame.PNG",
-      decoration: "🌿 ✨ 🌿",
-      colors: {
-        night: "#354450",
-        panel: "#57717E",
-        gold: "#F8DE86",
-        button: "#F8DE86",
-        buttonText: "#233342",
-        text: "#F7F7F3"
-      }
-    },
-    {
-      start: "2026-11-23",
-      end: "2026-11-30",
-      name: "Winter Wonder Begins",
-      image: "assets/images/Mhm-default-bg.PNG",
-      overlay: "assets/images/mhm_christmas_is_coming_overlay.PNG",
-      countdownOverlay: "assets/images/whimsical_icy_snowflake_border.PNG",
-      decoration: "❄️ ✨ ❄️",
-      colors: {
-        night: "#284760",
-        panel: "#496E8A",
-        gold: "#F1F4FC",
-        button: "#DCECF8",
-        buttonText: "#203F61",
-        text: "#F7FAFF"
-      }
-    },
-    {
-      start: "2026-11-30",
-      end: "2026-12-26",
-      name: "Christmas",
-      image: "assets/images/Mhm-default-bg.PNG",
-      overlay: "assets/images/mhm_christmas_wonderland_overlay.PNG",
-      countdownOverlay: "assets/images/whimsical_winter_snowflake_border.PNG",
-      decoration: "❄️ ⭐ ❄️",
-      colors: {
-        night: "#203F61",
-        panel: "#466D91",
-        gold: "#F7FAFF",
-        button: "#DCECF8",
-        buttonText: "#203F61",
-        text: "#F7FAFF"
-      }
-    },
-    {
-      start: "2026-12-26",
-      end: "2027-01-02",
-      name: "New Year's",
-      image: "assets/images/new-year.PNG",
-      countdownOverlay: "assets/images/whimsical_fireworks_and_star_border.PNG",
-      decoration: "✨ ⭐ ✨",
-      colors: {
-        night: "#101723",
-        panel: "#18375B",
-        gold: "#C0CAD6",
-        button: "#C0CAD6",
-        buttonText: "#101723",
-        text: "#F8FAFC"
-      }
-    },
-    {
-      "start": "2027-01-02",
-      "end": "2027-01-18",
+      "start": "01-02",
+      "end": "01-18",
       "name": "Winter / New Year",
       "image": "assets/images/new-year.PNG",
       "overlay": "assets/images/whimsical_fireworks_and_star_border.PNG",
@@ -122,8 +23,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-01-18",
-      "end": "2027-02-15",
+      "start": "01-18",
+      "end": "02-15",
       "name": "Valentine's Pink & Red",
       "image": "assets/images/valentine-hero.PNG",
       "overlay": "assets/images/whimsical_valentine_cupid_frame.PNG",
@@ -138,8 +39,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-02-15",
-      "end": "2027-03-01",
+      "start": "02-15",
+      "end": "03-01",
       "name": "Winter to Spring",
       "image": "assets/images/Mhm-default-bg.PNG",
       "overlay": "assets/images/whimsical_fern_sparkle_frame.PNG",
@@ -154,8 +55,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-03-01",
-      "end": "2027-03-29",
+      "start": "03-01",
+      "end": "03-29",
       "name": "Easter Pastels & Grass Green",
       "image": "assets/images/hero-easter-garden.PNG",
       "overlay": "assets/images/whimsical_easter_egg_frame.PNG",
@@ -170,8 +71,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-03-29",
-      "end": "2027-04-12",
+      "start": "03-29",
+      "end": "04-12",
       "name": "Spring Green",
       "image": "assets/images/Mhm-default-bg.PNG",
       "overlay": "assets/images/whimsical_fern_sparkle_frame.PNG",
@@ -186,8 +87,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-04-12",
-      "end": "2027-05-10",
+      "start": "04-12",
+      "end": "05-10",
       "name": "Mother's Day Purple & Rose",
       "image": "assets/images/Mhm-default-bg.PNG",
       "decoration": "🌹 💜 🌹",
@@ -201,8 +102,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-05-10",
-      "end": "2027-06-01",
+      "start": "05-10",
+      "end": "06-01",
       "name": "Spring to Summer",
       "image": "assets/images/summerfun-hero.PNG",
       "overlay": "assets/images/whimsical_summer_fun_frame.PNG",
@@ -217,8 +118,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-06-01",
-      "end": "2027-07-16",
+      "start": "06-01",
+      "end": "07-16",
       "name": "Summer Sky & Sunshine",
       "image": "assets/images/summerfun-hero.PNG",
       "overlay": "assets/images/whimsical_summer_fun_frame.PNG",
@@ -233,8 +134,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-07-16",
-      "end": "2027-08-22",
+      "start": "07-16",
+      "end": "08-22",
       "name": "Back to School Sky Blue",
       "image": "assets/images/bts-hero.PNG",
       "overlay": "assets/images/back_to_school_frame.PNG",
@@ -249,8 +150,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-08-22",
-      "end": "2027-09-19",
+      "start": "08-22",
+      "end": "09-19",
       "name": "Back to School → Autumn",
       "image": "assets/images/bts-hero.PNG",
       "overlay": "assets/images/back_to_school_frame.PNG",
@@ -265,8 +166,8 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-09-19",
-      "end": "2027-11-01",
+      "start": "09-19",
+      "end": "11-01",
       "name": "Halloween Deep Purple",
       "image": "assets/images/majestic-ghostly-banner.jpeg.png",
       "overlay": "assets/images/autumn_leaves_storybook_frame.PNG",
@@ -281,27 +182,79 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-11-01",
-      "end": "2027-11-13",
-      "name": "Autumn to Winter",
-      "image": "assets/images/Mhm-default-bg.PNG",
-      "overlay": "assets/images/whimsical_fern_sparkle_frame.PNG",
-      "decoration": "🍂 ❄️ 🍂",
+      "start": "11-01",
+      "end": "11-09",
+      "name": "Warm Harvest",
+      "image": "assets/images/mhm-xmhero.PNG",
+      "countdownOverlay": "assets/images/autumn_leaves_storybook_frame.PNG",
+      "decoration": "🍂 🍁 🍂",
       "colors": {
-        "night": "#343345",
-        "panel": "#526678",
-        "gold": "#F3DCA8",
-        "button": "#A8C8D4",
-        "buttonText": "#203444",
-        "text": "#FFFAF4"
+        "night": "#392C34",
+        "panel": "#754A43",
+        "gold": "#FFD83D",
+        "button": "#A64F26",
+        "buttonText": "#FFFFFF",
+        "text": "#FFF8ED"
       }
     },
     {
-      "start": "2027-11-13",
-      "end": "2027-12-26",
-      "name": "Christmas / Winter Blue & Silver",
+      "start": "11-09",
+      "end": "11-16",
+      "name": "Harvest Gathering",
+      "image": "assets/images/Mhm-default-bg.PNG",
+      "overlay": "assets/images/mhm_harvest_gathering_overlay.PNG",
+      "countdownOverlay": "assets/images/autumn_leaves_storybook_frame.PNG",
+      "decoration": "🍁 🍂 🍁",
+      "colors": {
+        "night": "#473B3A",
+        "panel": "#936C58",
+        "gold": "#FFD83D",
+        "button": "#84432D",
+        "buttonText": "#FFFFFF",
+        "text": "#FFF8ED"
+      }
+    },
+    {
+      "start": "11-16",
+      "end": "11-23",
+      "name": "First Winter Hints",
+      "image": "assets/images/Mhm-default-bg.PNG",
+      "overlay": "assets/images/mhm_holiday_magic_overlay.PNG",
+      "countdownOverlay": "assets/images/whimsical_fern_sparkle_frame.PNG",
+      "decoration": "🌿 ✨ 🌿",
+      "colors": {
+        "night": "#354450",
+        "panel": "#57717E",
+        "gold": "#F8DE86",
+        "button": "#F8DE86",
+        "buttonText": "#233342",
+        "text": "#F7F7F3"
+      }
+    },
+    {
+      "start": "11-23",
+      "end": "11-30",
+      "name": "Winter Wonder Begins",
+      "image": "assets/images/Mhm-default-bg.PNG",
+      "overlay": "assets/images/mhm_christmas_is_coming_overlay.PNG",
+      "countdownOverlay": "assets/images/whimsical_icy_snowflake_border.PNG",
+      "decoration": "❄️ ✨ ❄️",
+      "colors": {
+        "night": "#284760",
+        "panel": "#496E8A",
+        "gold": "#F1F4FC",
+        "button": "#DCECF8",
+        "buttonText": "#203F61",
+        "text": "#F7FAFF"
+      }
+    },
+    {
+      "start": "11-30",
+      "end": "12-26",
+      "name": "Christmas",
       "image": "assets/images/Mhm-default-bg.PNG",
       "overlay": "assets/images/mhm_christmas_wonderland_overlay.PNG",
+      "countdownOverlay": "assets/images/whimsical_winter_snowflake_border.PNG",
       "decoration": "❄️ ⭐ ❄️",
       "colors": {
         "night": "#203F61",
@@ -313,11 +266,11 @@ window.MeHeartMeSeasonConfig = {
       }
     },
     {
-      "start": "2027-12-26",
-      "end": "2028-01-02",
-      "name": "New Year's Blue & Silver",
+      "start": "12-26",
+      "end": "01-02",
+      "name": "New Year's",
       "image": "assets/images/new-year.PNG",
-      "overlay": "assets/images/whimsical_fireworks_and_star_border.PNG",
+      "countdownOverlay": "assets/images/whimsical_fireworks_and_star_border.PNG",
       "decoration": "✨ ⭐ ✨",
       "colors": {
         "night": "#101723",
