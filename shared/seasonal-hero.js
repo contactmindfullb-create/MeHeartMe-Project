@@ -97,11 +97,11 @@ if (countdownBox) {
   countdownBox.prepend(countdownArt);
 }
 
-function updateCountdownOverlay(stage, today) {
+function updateCountdownOverlay(stage) {
   if (!countdownBox || !countdownArt) return;
 
   const path =
-    today < "2026-12-19" && stage
+    stage
       ? stage.countdownOverlay || ""
       : "";
 
@@ -173,15 +173,8 @@ const countdown =
 function updateCountdownDecoration(stage) {
   if (!countdown) return;
 
-  // Decorations stop when the Christmas event arrives.
-  // The countdown itself remains unchanged.
-  const eventHasStarted = today >= "2026-12-19";
-
-  if (
-    !stage ||
-    !stage.decoration ||
-    eventHasStarted
-  ) {
+  // The independent countdown controls visibility; artwork follows the current season.
+  if (!stage || !stage.decoration) {
     countdown.removeAttribute("data-decoration");
     return;
   }
@@ -213,7 +206,7 @@ function updateCountdownDecoration(stage) {
     });
 
     updateCountdownDecoration(stage);
-    updateCountdownOverlay(stage, today);
+    updateCountdownOverlay(stage);
     loadSeasonalImages(stage);
 
 if (!stage) {
