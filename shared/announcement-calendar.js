@@ -127,9 +127,12 @@
       fields=["days","hours","minutes","seconds"].map(id=>document.getElementById(id));
     if (!title || !caption || !numbers || !reveal || fields.some(f=>!f)) return;
     function setText(el,value) { if (el.textContent!==value) el.textContent=value; }
+    let renderedDay = "";
     function update() {
       try {
-        const {phase,event,seconds}=stateAt(Date.now());
+        const now = Date.now();
+        const day = easternDate(now);
+        const {phase,event,seconds}=stateAt(now);
         if (phase==="countdown") {
           const named=cfg.countdownTitles && cfg.countdownTitles[event.idYear];
           setText(title,typeof named==="string" && named.trim() ? named : event.name+" Announcement Countdown");
@@ -150,6 +153,13 @@
           reveal.hidden=false;
         }
         container.hidden=false;
+        // Notify the artwork renderer at the Eastern date boundary even in an open tab.
+        if (renderedDay !== day) {
+          renderedDay = day;
+          if (typeof Event === "function" && typeof document.dispatchEvent === "function") {
+            document.dispatchEvent(new Event("meheartme-announcement-day"));
+          }
+        }
       } catch (error) {
         // Hide rather than leave a misleading old timer if configuration fails.
         container.hidden=true;
