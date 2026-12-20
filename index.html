@@ -96,6 +96,9 @@
     }
 
 
+/* Scheduled media is hidden until the date check passes. */
+[data-scheduled-media][hidden] { display: none !important; }
+
 /* ---------- CHRISTMAS PREVIEW ---------- */
 
 .christmas-preview {
@@ -591,12 +594,13 @@
       </p>
 
     </section>
-<section class="christmas-preview" aria-labelledby="christmas-heading">
+<section id="christmas-preview" class="christmas-preview" aria-labelledby="christmas-heading" data-scheduled-media hidden>
 
   <h2 id="christmas-heading">✨ A Little Christmas Wonder…</h2>
 
   <p>Take a peek at the adventures we're creating at Me❤️Me.</p>
 
+  <template>
   <div class="christmas-video">
 
     <iframe
@@ -616,6 +620,8 @@
     </iframe>
 
   </div>
+
+  </template>
 
 </section>
 
@@ -890,5 +896,8 @@ document.getElementById("next-transmission").textContent =
 <script src="./shared/seasonal-hero-config.js"></script>
 <script src="./shared/seasonal-hero.js"></script>
 
+<!-- Scheduled media: independent from the seasonal colors and countdown. -->
+<script src="./shared/media-release-config.js?v=20261219"></script>
+<script src="./shared/media-release.js?v=20261219"></script>
 </body>
 </html>
