@@ -1,5 +1,5 @@
 
-/* MeHeartMe Seasonal Hero — Color Engine v1.0 */
+/* MeHeartMe Seasonal Hero — Recurring Color Engine v2.0 */
 
 (function () {
   "use strict";
@@ -192,8 +192,20 @@ function updateCountdownDecoration(stage) {
   );
 }
 
+    // Recurring visual schedule (MM-DD); keep support for older dated
+    // configurations during a cached or staggered update.
+    const monthDay = today.slice(5);
     const stage = config.stages.find(function (item) {
-      return today >= item.start && today < item.end;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(item.start) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(item.end)) {
+        return today >= item.start && today < item.end;
+      }
+      if (!/^\d{2}-\d{2}$/.test(item.start) ||
+          !/^\d{2}-\d{2}$/.test(item.end) ||
+          item.start === item.end) return false;
+      return item.start < item.end
+        ? monthDay >= item.start && monthDay < item.end
+        : monthDay >= item.start || monthDay < item.end;
     });
 
     Object.values(cssVariables).forEach(function (variable) {
