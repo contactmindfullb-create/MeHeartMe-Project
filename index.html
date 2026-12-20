@@ -502,6 +502,9 @@
   display: none;
 }
 
+/* Seasonal countdown: hidden until the approved release window. */
+#countdown-container[hidden] { display: none !important; }
+
 /* Seasonal countdown illustrated frame */
 
 #countdown-container {
@@ -650,16 +653,14 @@
 
 
 
-      <div id="countdown-container">
+      <div id="countdown-container" hidden>
 
-        <div class="countdown-title">
-          SOMETHING EXCITING IS COMING!
-        </div>
+        <div class="countdown-title" id="countdown-title"></div>
 
         <div class="countdown">
 
           <div class="time-box">
-            <span class="time-number" id="days">21</span>
+            <span class="time-number" id="days">00</span>
             <span class="time-label">DAYS</span>
           </div>
 
@@ -796,94 +797,64 @@ document.getElementById("visitors-detected").textContent =
 document.getElementById("next-transmission").textContent =
   trackerSettings.nextTransmission;
   
+    // Approved dates are Eastern Time. January and February are EST (UTC-05:00).
+    // Use a full ISO timestamp with explicit Eastern offset for future releases.
     const eventSettings = {
-
       countdownEnabled: true,
-
-      /*
-        For our first test, the countdown starts
-        at 3 weeks and 4 days from the moment
-        this version loads.
-
-        We'll replace this with the actual event
-        date once we're ready.
-      */
-
-       eventDate: "2026-12-19T12:00:00"
-
+      startsOn: "2027-01-02T00:00:00-05:00",
+      eventDate: "2027-02-07T00:00:00-05:00",
+      title: "Olivia’s Self Care Surprise — Episode Release"
     };
-
 
     const countdownContainer =
       document.getElementById("countdown-container");
 
-
-    if (!eventSettings.countdownEnabled) {
-
-      countdownContainer.style.display = "none";
-
-    } else {
-
-      const targetDate =
-  new Date(eventSettings.eventDate).getTime();
+    if (countdownContainer) {
+      const startDate = Date.parse(eventSettings.startsOn);
+      const targetDate = Date.parse(eventSettings.eventDate);
+      const validSchedule = eventSettings.countdownEnabled === true &&
+        Number.isFinite(startDate) && Number.isFinite(targetDate) &&
+        startDate < targetDate;
+      const title = document.getElementById("countdown-title");
+      let countdownInterval = null;
 
       function updateCountdown() {
-
-        const now = new Date().getTime();
-
-        const distance = targetDate - now;
-
-
-        if (distance <= 0) {
-
-          countdownContainer.style.display = "none";
-          clearInterval(countdownInterval);
-
+        const now = Date.now();
+        if (!validSchedule || now < startDate || now >= targetDate) {
+          countdownContainer.hidden = true;
+          if ((!validSchedule || now >= targetDate) && countdownInterval !== null) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
           return;
-
         }
 
+        // Round up so the final fraction of a second never displays zero early.
+        const total = Math.ceil((targetDate - now) / 1000);
+        const days = Math.floor(total / 86400);
+        const hours = Math.floor((total % 86400) / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        const seconds = total % 60;
 
-        const days =
-          Math.floor(distance / (1000 * 60 * 60 * 24));
-
-        const hours =
-          Math.floor(
-            (distance % (1000 * 60 * 60 * 24)) /
-            (1000 * 60 * 60)
-          );
-
-        const minutes =
-          Math.floor(
-            (distance % (1000 * 60 * 60)) /
-            (1000 * 60)
-          );
-
-        const seconds =
-          Math.floor(
-            (distance % (1000 * 60)) /
-            1000
-          );
-
-
+        title.textContent = eventSettings.title;
         document.getElementById("days").textContent =
           String(days).padStart(2, "0");
-
         document.getElementById("hours").textContent =
           String(hours).padStart(2, "0");
-
         document.getElementById("minutes").textContent =
           String(minutes).padStart(2, "0");
-
         document.getElementById("seconds").textContent =
           String(seconds).padStart(2, "0");
 
+        countdownContainer.hidden = false;
       }
 
-
-      const countdownInterval = setInterval(updateCountdown, 1000);
       updateCountdown();
-
+      if (validSchedule && Date.now() < targetDate) {
+        countdownInterval = setInterval(updateCountdown, 1000);
+      }
+      document.addEventListener("visibilitychange", updateCountdown);
+      window.addEventListener("pageshow", updateCountdown);
     }
 
   </script>
