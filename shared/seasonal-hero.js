@@ -35,11 +35,12 @@ const defaultHeroImage = heroImage
   ? heroImage.getAttribute("src")
   : "";
 
-function loadSeasonalImages(stage) {
+function loadSeasonalImages(stage, art) {
   if (!heroImage) return;
 
   const version = ++imageVersion;
-  const background = stage?.image || defaultHeroImage;
+  const normalBackground = stage?.image || defaultHeroImage;
+  const background = art?.hero || normalBackground;
   const overlayPath = stage?.overlay;
 
   // Apply background only after successful loading.
@@ -52,7 +53,13 @@ function loadSeasonalImages(stage) {
   };
 
   backgroundTest.onerror = function () {
-    if (version === imageVersion) {
+    if (version !== imageVersion) return;
+    if (background !== normalBackground) {
+      const fallback = new Image();
+      fallback.onload = function () { if (version === imageVersion) heroImage.src = normalBackground; };
+      fallback.onerror = function () { if (version === imageVersion) heroImage.src = defaultHeroImage; };
+      fallback.src = normalBackground;
+    } else {
       heroImage.src = defaultHeroImage;
     }
   };
@@ -97,35 +104,34 @@ if (countdownBox) {
   countdownBox.prepend(countdownArt);
 }
 
-function updateCountdownOverlay(stage, today) {
+function updateCountdownOverlay(stage, art) {
   if (!countdownBox || !countdownArt) return;
 
-  const path =
-    today < "2026-12-19" && stage
-      ? stage.countdownOverlay || ""
-      : "";
-
-  if (path === currentCountdownPath) return;
-  currentCountdownPath = path;
+  // Use the confirmed override; preserve the existing seasonal frame if it cannot load.
+  const candidates = [...new Set([art?.countdownOverlay, stage?.countdownOverlay].filter(Boolean))];
+  const pathKey = candidates.join("|");
+  if (pathKey === currentCountdownPath) return;
+  currentCountdownPath = pathKey;
 
   const version = ++countdownImageVersion;
 
   countdownArt.hidden = true;
   countdownBox.classList.remove("has-countdown-image");
 
-  if (!path) return;
-
-  const testImage = new Image();
-
-  testImage.onload = function () {
-    if (version !== countdownImageVersion) return;
-
-    countdownArt.src = path;
-    countdownArt.hidden = false;
-    countdownBox.classList.add("has-countdown-image");
-  };
-
-  testImage.src = path;
+  function tryPath(index) {
+    if (version !== countdownImageVersion || index >= candidates.length) return;
+    const path = candidates[index];
+    const testImage = new Image();
+    testImage.onload = function () {
+      if (version !== countdownImageVersion) return;
+      countdownArt.src = path;
+      countdownArt.hidden = false;
+      countdownBox.classList.add("has-countdown-image");
+    };
+    testImage.onerror = function () { tryPath(index + 1); };
+    testImage.src = path;
+  }
+  tryPath(0);
 }
 
   const cssVariables = {
@@ -173,15 +179,8 @@ const countdown =
 function updateCountdownDecoration(stage) {
   if (!countdown) return;
 
-  // Decorations stop when the Christmas event arrives.
-  // The countdown itself remains unchanged.
-  const eventHasStarted = today >= "2026-12-19";
-
-  if (
-    !stage ||
-    !stage.decoration ||
-    eventHasStarted
-  ) {
+  // The independent announcement calendar controls visibility.
+  if (!stage || !stage.decoration) {
     countdown.removeAttribute("data-decoration");
     return;
   }
@@ -212,9 +211,15 @@ function updateCountdownDecoration(stage) {
       root.style.removeProperty(variable);
     });
 
+    let art = {};
+    try {
+      art = window.MeHeartMeAnnouncementCalendar?.artworkAt(
+        Date.now(), window.MeHeartMeAnnouncementContent?.artwork
+      ) || {};
+    } catch (error) { /* Keep the existing seasonal artwork if override data is unavailable. */ }
     updateCountdownDecoration(stage);
-    updateCountdownOverlay(stage, today);
-    loadSeasonalImages(stage);
+    updateCountdownOverlay(stage, art);
+    loadSeasonalImages(stage, art);
 
 if (!stage) {
   root.removeAttribute("data-me-season");
