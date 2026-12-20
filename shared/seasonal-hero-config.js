@@ -90,7 +90,8 @@ window.MeHeartMeSeasonConfig = {
       "start": "04-12",
       "end": "05-10",
       "name": "Mother's Day Purple & Rose",
-      "image": "assets/images/Mhm-default-bg.PNG",
+      "image": "assets/images/Mothersday-hero.PNG",
+       "countdownOverlay": "assets/images/MothersDayoverlay.PNG",
       "decoration": "🌹 💜 🌹",
       "colors": {
         "night": "#34204E",
