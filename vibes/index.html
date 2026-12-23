@@ -525,6 +525,22 @@
           <div class="player-slot"></div>
         </article>
 
+        <article class="song" data-genre="christmas" data-added="2026-12-22">
+          <div class="song-icon" aria-hidden="true">🎄</div>
+          <h3>Santa Tell Me</h3>
+          <p class="artist">Ariana Grande</p>
+          <p class="theme">Holiday romance</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="christmas" data-added="2026-12-22">
+          <div class="song-icon" aria-hidden="true">🎄</div>
+          <h3>Mistletoe</h3>
+          <p class="artist">Justin Bieber</p>
+          <p class="theme">Holiday togetherness</p>
+          <div class="player-slot"></div>
+        </article>
+
       </div>
 
       <p id="empty-message" hidden>
@@ -607,7 +623,7 @@
 
   <script>
     // Deferred playback. Unconfirmed recordings remain unavailable.
-    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c","Counting Stars":"hT_nvWreIhg","Believer":"7wtfhZwyrcc","Best Day of My Life":"Y66j_BUCBMY","Great Days":"UztXN2rKQNc","Comedy":"D_Oyplmhhv0","Gurenge":"x1FV6IrjZCY","One Man Can Change the World":"GBVotNefYME","Hall of Fame":"mk48xRzuNvA","Angel":"1F76N2R3P9E","Underneath the Tree":"YfF10ow4YEo","Like It's Christmas":"d_Bb8wRx_T4","This Christmas":"6ltHs-KLjTc"};
+    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c","Counting Stars":"hT_nvWreIhg","Believer":"7wtfhZwyrcc","Best Day of My Life":"Y66j_BUCBMY","Great Days":"UztXN2rKQNc","Comedy":"D_Oyplmhhv0","Gurenge":"x1FV6IrjZCY","One Man Can Change the World":"GBVotNefYME","Hall of Fame":"mk48xRzuNvA","Angel":"1F76N2R3P9E","Underneath the Tree":"YfF10ow4YEo","Like It's Christmas":"tIyE3IrC7r0","This Christmas":"6ltHs-KLjTc","Santa Tell Me":"nlR0MkrRklg","Mistletoe":"LUjn3RpkcKY"};
     let activeSlot = null;
     function closePlayer() {
       if (activeSlot) {
