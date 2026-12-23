@@ -269,6 +269,8 @@
           All
         </button>
 
+        <button class="filter" data-filter="new" aria-pressed="false">New This Week</button>
+        <button class="filter" data-filter="christmas" aria-pressed="false">Christmas</button>
         <button class="filter"
                 data-filter="rnb"
                 aria-pressed="false">
@@ -499,6 +501,30 @@
           <div class="player-slot"></div>
         </article>
 
+        <article class="song" data-genre="christmas" data-added="2026-12-21">
+          <div class="song-icon" aria-hidden="true">🎄</div>
+          <h3>Underneath the Tree</h3>
+          <p class="artist">Kelly Clarkson</p>
+          <p class="theme">Holiday joy</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="christmas" data-added="2026-12-21">
+          <div class="song-icon" aria-hidden="true">🎄</div>
+          <h3>Like It's Christmas</h3>
+          <p class="artist">Jonas Brothers</p>
+          <p class="theme">Togetherness</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="christmas" data-added="2026-12-21">
+          <div class="song-icon" aria-hidden="true">🎄</div>
+          <h3>This Christmas</h3>
+          <p class="artist">Donny &amp; Lalah Hathaway</p>
+          <p class="theme">Warmth · Celebration</p>
+          <div class="player-slot"></div>
+        </article>
+
       </div>
 
       <p id="empty-message" hidden>
@@ -581,7 +607,7 @@
 
   <script>
     // Deferred playback. Unconfirmed recordings remain unavailable.
-    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c","Counting Stars":"hT_nvWreIhg","Believer":"7wtfhZwyrcc","Best Day of My Life":"Y66j_BUCBMY","Great Days":"UztXN2rKQNc","Comedy":"D_Oyplmhhv0","Gurenge":"x1FV6IrjZCY","One Man Can Change the World":"GBVotNefYME","Hall of Fame":"mk48xRzuNvA","Angel":"1F76N2R3P9E"};
+    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c","Counting Stars":"hT_nvWreIhg","Believer":"7wtfhZwyrcc","Best Day of My Life":"Y66j_BUCBMY","Great Days":"UztXN2rKQNc","Comedy":"D_Oyplmhhv0","Gurenge":"x1FV6IrjZCY","One Man Can Change the World":"GBVotNefYME","Hall of Fame":"mk48xRzuNvA","Angel":"1F76N2R3P9E","Underneath the Tree":"YfF10ow4YEo","Like It's Christmas":"d_Bb8wRx_T4","This Christmas":"6ltHs-KLjTc"};
     let activeSlot = null;
     function closePlayer() {
       if (activeSlot) {
@@ -625,7 +651,17 @@
     // Genre filtering
 
     const filters = document.querySelectorAll(".filter");
-    const songs = document.querySelectorAll(".song");
+    const songs = [...document.querySelectorAll(".song")].sort((a,b) => (b.dataset.added || "").localeCompare(a.dataset.added || ""));
+    songs.forEach(song => document.getElementById("song-grid").append(song));
+    function isNew(song, now = new Date()) {
+      const parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+      const get = type => parts.find(p => p.type === type).value;
+      const today = new Date(Date.UTC(+get("year"),+get("month")-1,+get("day")));
+      const monday = new Date(today);
+      monday.setUTCDate(today.getUTCDate() - (today.getUTCDay()+6)%7);
+      const added = song.dataset.added || "";
+      return added >= monday.toISOString().slice(0,10) && added <= today.toISOString().slice(0,10);
+    }
     const emptyMessage =
       document.getElementById("empty-message");
 
@@ -648,7 +684,7 @@
 
           const visible =
             selected === "all" ||
-            genres.includes(selected);
+            (selected === "new" ? isNew(song) : genres.includes(selected));
 
           song.hidden = !visible;
 
