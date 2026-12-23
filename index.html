@@ -114,6 +114,8 @@
   color: #f8f7f2;
 }
 
+.christmas-preview[hidden] { display: none !important; }
+
 .christmas-preview h2 {
   color: #f1f4fc;
   text-shadow: 0 2px 12px rgba(182, 210, 255, 0.35);
@@ -591,13 +593,14 @@
       </p>
 
     </section>
-<section class="christmas-preview" aria-labelledby="christmas-heading">
+<section class="christmas-preview" id="christmas-preview" aria-labelledby="christmas-heading" hidden>
 
   <h2 id="christmas-heading">✨ A Little Christmas Wonder…</h2>
 
   <p>Take a peek at the adventures we're creating at Me❤️Me.</p>
 
   <div class="christmas-video">
+    <template id="christmas-video-template">
 
     <iframe
 
@@ -614,10 +617,42 @@
       allowfullscreen>
 
     </iframe>
+    </template>
 
   </div>
 
 </section>
+<script>
+  // Christmas homepage commercial only. Eastern midnight is 05:00 UTC in December.
+  (() => {
+    const panel = document.getElementById("christmas-preview");
+    const slot = panel.querySelector(".christmas-video");
+    const template = document.getElementById("christmas-video-template");
+    const windows = [
+      [Date.parse("2026-12-19T05:00:00Z"), Date.parse("2026-12-25T05:00:00Z")],
+      [Date.parse("2027-12-19T05:00:00Z"), Date.parse("2027-12-25T05:00:00Z")]
+    ];
+
+    function updateChristmasPreview() {
+      const now = Date.now();
+      const active = windows.some(([start, end]) => now >= start && now < end);
+      const player = slot.querySelector("iframe");
+      if (active) {
+        if (!player) slot.appendChild(template.content.cloneNode(true));
+        panel.hidden = false;
+      } else {
+        panel.hidden = true;
+        if (player) player.remove();
+      }
+    }
+
+    updateChristmasPreview();
+    setInterval(updateChristmasPreview, 1000);
+    document.addEventListener("visibilitychange", updateChristmasPreview);
+    window.addEventListener("pageshow", updateChristmasPreview);
+    window.addEventListener("focus", updateChristmasPreview);
+  })();
+</script>
 
     <section class="featured-event" id="events">
 
