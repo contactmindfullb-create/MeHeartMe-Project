@@ -1,37 +1,75 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>The Autumn Equation | MeHeartMe</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Autumn Equation | Me❤️Me</title>
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header>
-    <nav aria-label="Site navigation">
-        <a href="../../">Back to Play</a>
-        <a href="../../../">Me❤️Me Home</a>
-    </nav>
-    <h1>The Autumn Equation</h1>
+  <nav aria-label="Site navigation">
+    <a href="../../">← Back to Play</a>
+    <a href="../../seasons/fall/">Fall Adventures</a>
+    <a href="../../../">Me❤️Me Home</a>
+  </nav>
+  <h1>The Autumn Equation</h1>
+  <p>An adventure in shapes, patterns and seasons</p>
 </header>
-<main><section id="valley"><h2>Explore Autumn Valley</h2>
-<p>Visit the three locations in any order. Collect their treasures to restore the 
-    Great Seasonal Clock.</p>
-<div id="treasures" aria-live="polite"></div>
-<div class="map">
-<img src="assets/autumn-valley.PNG" alt="Autumn Valley: forest on the left, 
-    pumpkin patch below, clock in the center and windmill on the right.">
-<button class="spot forest" data-place="forest" aria-label="Visit Reversed Forest">🍃</button>
-<button class="spot pumpkin" data-place="pumpkin" aria-label="Visit Pumpkin Patch">🎃</button>
-<button class="spot windmill" data-place="windmill" aria-label="Visit Wandering Windmill">⚙️</button>
-<button class="spot clock" data-place="clock" aria-label="Great Seasonal Clock">🔒</button></div>
-<div id="destinations" class="destinations"></div><p id="notice" role="status"></p></section>
-<section id="location" hidden>
-<h2 id="location-title" tabindex="-1"></h2><p id="location-description"></p>
-<div id="challenge"></div><button id="return">Return to Autumn Valley</button>
-</section>
+<main>
+  <div class="reader-toolbar">
+    <button id="read-aloud" type="button" aria-pressed="false">🔊 Read aloud</button>
+    <button id="read-details" class="secondary" type="button" aria-pressed="false" title="Use your device voice to read changing puzzle details">Read current details</button>
+    <p id="reader-status" role="status"></p>
+  </div>
+  <p id="storage-warning" role="status" hidden>Progress is saved only for this session because device storage is unavailable. Leaving or refreshing may clear your treasures.</p>
+  <section id="valley" aria-labelledby="valley-title">
+    <h2 id="valley-title" tabindex="-1">Explore Autumn Valley</h2>
+    <p>Olivia and Trevor have arrived in an enchanted valley. Whirl, the Season Spinner, has scrambled the seasons! Visit the three locations in any order, read their comics and solve their puzzles. Collect their treasures to restore the Great Seasonal Clock.</p>
+    <blockquote>“Yesterday is boring. Let’s try tomorrow!” — Whirl</blockquote>
+    <div class="settings"><label for="level">Puzzle level</label>
+      <select id="level"><option value="0">Ages 4–6</option><option value="1">Ages 7–9</option><option value="2">Ages 10+</option></select>
+      <button id="restart" class="secondary">Restart adventure</button>
+    </div>
+    <div id="reset-confirm" hidden><p>Start over and clear the treasures saved on this device?</p><button id="reset-yes">Start over</button> <button id="reset-no">Keep playing</button></div>
+    <div id="treasures" aria-live="polite"></div>
+    <div class="map">
+      <img src="assets/autumn-valley.PNG" alt="Autumn Valley: forest on the left, pumpkin patch below, clock in the center and windmill on the right." width="1672" height="941">
+      <button class="spot spot--forest" data-place="forest" aria-label="Visit Reversed Forest">🍃</button>
+      <button class="spot spot--pumpkin" data-place="pumpkin" aria-label="Visit Pumpkin Patch">🎃</button>
+      <button class="spot spot--windmill" data-place="windmill" aria-label="Visit Wandering Windmill">⚙️</button>
+      <button class="spot spot--clock" data-place="clock" aria-label="Great Seasonal Clock, locked">🔒</button>
+    </div>
+    <div id="destinations" class="destinations" aria-label="Explore locations"></div>
+    <p id="notice" role="status">If the adventure buttons do not respond, open this file in a browser that allows JavaScript.</p>
+    <p class="local-note">Your treasures are saved on this device when storage is available. No account is needed.</p>
+  </section>
+  <section id="location" hidden aria-labelledby="location-title">
+    <button id="return" class="secondary">← Return to Autumn Valley</button>
+    <h2 id="location-title" tabindex="-1"></h2>
+    <section id="comic-intro" aria-labelledby="comic-title">
+      <h3 id="comic-title" tabindex="-1">Read the comic</h3>
+      <div id="comic-panels" class="comic-grid"></div>
+      <button id="start-challenge" class="start-challenge" type="button">Start challenge →</button>
+    </section>
+    <section id="play-area" hidden aria-labelledby="challenge-title">
+      <h3 id="challenge-title" tabindex="-1">Your challenge</h3>
+      <p id="location-description"></p>
+      <button id="read-comic" class="secondary" type="button">Read the comic again</button>
+      <div id="challenge"></div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </section>
+  <section id="ending" hidden aria-labelledby="ending-title">
+    <h2 id="ending-title" tabindex="-1">The valley is restored!</h2>
+    <p>Whirl watches the clock settle. “Perhaps patterns aren't so boring after all!”</p>
+    <div class="breach" aria-hidden="true">✧</div>
+    <h3>A second dimensional breach</h3>
+    <p>A hidden compartment opens. The clock reveals a countdown to a second dimensional breach. The adventure continues…</p>
+    <button id="ending-back">Return to Autumn Valley</button>
+  </section>
 </main>
-<script type="module" src="game.js">
-</script>
+<noscript><p>Please enable JavaScript to play The Autumn Equation.</p></noscript>
+<script type="module" src="game.js?v=9"></script>
 </body>
 </html>

@@ -1,345 +1,77 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PLAY 👻 | Me❤️Me</title>
-
-  <style>
-    :root {
-      --cream: #fffaf4;
-      --purple: #4d326f;
-      --deep-purple: #24152f;
-      --gold: #efa94a;
-      --yellow: #ffd83d;
-      --night: #130f1b;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      color: white;
-      background:
-        radial-gradient(
-          circle at top,
-          rgba(77,50,111,.35),
-          transparent 45%
-        ),
-        var(--night);
-    }
-
-    .play-wrap {
-      width: min(1100px, 92%);
-      margin: 0 auto;
-      padding: 40px 0 70px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 60px;
-    }
-
-    .topbar a {
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .play-hero {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .play-label {
-      color: var(--gold);
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-    }
-
-    .play-hero h1 {
-      margin: 0 0 16px;
-      font-size: clamp(36px, 8vw, 72px);
-    }
-
-    .play-hero p {
-      max-width: 700px;
-      margin: 0 auto;
-      color: rgba(255,255,255,.75);
-      line-height: 1.7;
-    }
-
-    .game-library {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      margin-top: 35px;
-    }
-
-    .game-card {
-      display: flex;
-      flex-direction: column;
-      padding: 30px 25px;
-      border: 1px solid rgba(239,169,74,.3);
-      border-radius: 20px;
-      background: linear-gradient(
-        180deg,
-        rgba(77,50,111,.35),
-        rgba(255,255,255,.035)
-      );
-      transition: transform .2s ease, border-color .2s ease;
-    }
-
-    .game-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-
-    .game-icon {
-      font-size: 54px;
-      margin-bottom: 18px;
-    }
-
-    .game-card h2 {
-      color: var(--yellow);
-      margin: 0 0 12px;
-      font-size: 26px;
-    }
-
-    .game-card p {
-      color: rgba(255,255,255,.75);
-      line-height: 1.65;
-      flex-grow: 1;
-    }
-
-    .game-tag {
-      color: var(--gold);
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      font-weight: bold;
-    }
-
-    .game-button {
-      display: inline-block;
-      align-self: flex-start;
-      margin-top: 20px;
-      padding: 14px 22px;
-      border-radius: 12px;
-      border: 1px solid var(--gold);
-      background: rgba(239,169,74,.12);
-      color: var(--yellow);
-      text-decoration: none;
-      font-weight: bold;
-      transition: background .2s ease;
-    }
-
-    .game-button:hover,
-    .game-button:focus-visible {
-      background: rgba(239,169,74,.25);
-    }
-
-    .library-footer {
-      text-align: center;
-      margin-top: 50px;
-      color: rgba(255,255,255,.55);
-      font-size: 13px;
-    }
-
-    @media (max-width: 650px) {
-      .game-library {
-        grid-template-columns: 1fr;
-      }
-
-      .topbar {
-        margin-bottom: 45px;
-      }
-    }
-    
-    
-/* =========================================
-   ME❤️ME SHARED SEASONAL PLAY THEME
-   ========================================= */
-
-:root {
-  /* Seasonal engine fallbacks */
-  --event-night: #203f61;
-  --event-purple: #466d91;
-  --event-gold: #f7d984;
-  --event-orange: #dcecf8;
-  --season-text: #fffaf4;
-  --season-button-text: #203f61;
-
-  /* Connect existing Play variables */
-  --night: var(--event-night);
-  --purple: var(--event-purple);
-  --deep-purple: var(--event-night);
-  --gold: var(--event-gold);
-  --yellow: var(--event-gold);
-  --cream: var(--season-text);
-}
-
-body {
-  background: var(--event-night);
-  color: var(--season-text);
-}
-
-.topbar {
-  border-bottom: 1px solid var(--event-gold);
-  padding-bottom: 18px;
-}
-
-.topbar a,
-.play-label {
-  color: var(--event-gold);
-}
-
-.play-hero p,
-.game-card p,
-.library-footer {
-  color: var(--season-text);
-}
-
-.game-card {
-  background: var(--event-purple);
-  border: 1px solid var(--event-gold);
-}
-
-.game-card h2,
-.game-tag {
-  color: var(--event-gold);
-}
-
-.game-button {
-  background: var(--event-orange);
-  color: var(--season-button-text);
-  border: 1px solid var(--event-gold);
-}
-
-.game-button:hover,
-.game-button:focus-visible {
-  filter: brightness(1.08);
-}
-
-a:focus-visible {
-  outline: 3px solid var(--event-gold);
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .game-card,
-  .game-button {
-    transition: none;
-  }
-
-  .game-card:hover {
-    transform: none;
-  }
-}
-
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Play | Me❤️Me</title>
+  <meta name="description" content="Explore Me❤️Me seasonal adventures and games.">
+  <link rel="stylesheet" href="directory.css?v=20261224">
 </head>
-
 <body>
-  <main class="play-wrap">
-
-    <nav class="topbar" aria-label="Page navigation">
-      <a href="../">Me❤️Me</a>
-      <a href="../watch/">← WATCH</a>
-    </nav>
-
-    <section class="play-hero">
-      <div class="play-label">ME❤️ME ADVENTURES</div>
-      <h1>CHOOSE YOUR ADVENTURE</h1>
-      <p>
-        Every story opens a new world.
-        Explore mysterious transmissions,
-        uncover hidden clues, and discover
-        where your adventure takes you.
-      </p>
-    </section>
-
-    <section class="game-library" aria-label="Game Library">
-
-      <article class="game-card">
-        <div class="game-icon" aria-hidden="true">📡</div>
-        <div class="game-tag">NEW TO THE MISSION?</div>
-        <h2>Portal Protocol</h2>
-
-        <p>
-          Follow the mysterious transmissions.
-          Solve the clues and discover how
-          the adventure began.
-        </p>
-
-        <a class="game-button"
-           href="https://celestinecodeamor.com/portal-potocol">
-          START PORTAL PROTOCOL →
+<div class="directory-shell">
+  <nav class="topbar" aria-label="Page navigation">
+    <a class="brand" href="../">Me❤️Me</a>
+    <a href="../watch/">Watch</a>
+  </nav>
+  <main class="directory-content">
+    <h1 class="page-title">Me❤️Me Play</h1>
+    <section class="play-hero" aria-labelledby="seasonal-title">
+      <h2 id="seasonal-title">Seasonal Adventures</h2>
+      <div class="season-grid">
+        <a class="season-tile spring" href="./seasons/spring/">
+          <span class="season-illustration" aria-hidden="true"></span>
+          <span class="season-name">Spring</span><span class="season-state">Coming soon</span>
         </a>
-      </article>
-
-      <article class="game-card">
-        <div class="game-icon" aria-hidden="true">👻</div>
-        <div class="game-tag">THE SUCCESSOR BREACH</div>
-        <h2>CHOOSE YOUR PATH</h2>
-
-        <p>
-          Enter Shape Land with Olivia and Trevor.
-          Choose your twin, solve the Majestic
-          Mirror Maze, and collect magical sigils
-          to unlock real-world discoveries.
-        </p>
-
-        <a class="game-button"
-           href="./games/mystical-box/">
-          ENTER CHOOSE A PATH →
+        <a class="season-tile summer" href="./seasons/summer/">
+          <span class="season-illustration" aria-hidden="true"></span>
+          <span class="season-name">Summer</span><span class="season-state">Coming soon</span>
         </a>
-      </article>
-
-<article class="game-card">
-  <div class="game-icon" aria-hidden="true">🏰</div>
-
-  <div class="game-tag">
-    MYSTICAL BOX · STORY PREVIEW
-  </div>
-
-  <h2>THE OVERSEER'S PORTAL PURSUIT</h2>
-
-  <p>
-    Catch four mischievous ghosts, uncover
-    their secrets, and seal the mysterious portal.
-    The adventure continues!
-  </p>
-
-  <p>
-    Preview only. Official Ghost Hunter
-    giveaway qualification is not yet active.
-  </p>
-
-  <a class="game-button"
-     href="./games/portal-pursuit/">
-    PLAY PORTAL PURSUIT →
-  </a>
-</article>
-
+        <a class="season-tile fall" href="./seasons/fall/">
+          <span class="season-illustration" aria-hidden="true"></span>
+          <span class="season-name">Fall</span><span class="season-state available">1 game available</span>
+        </a>
+        <a class="season-tile winter" href="./seasons/winter/">
+          <span class="season-illustration" aria-hidden="true"></span>
+          <span class="season-name">Winter</span><span class="season-state">Coming soon</span>
+        </a>
+      </div>
     </section>
-
-    <footer class="library-footer">
-      More adventures are coming to Me❤️Me.
-    </footer>
-
+    <section class="new-games" aria-labelledby="new-games-title">
+      <h2 id="new-games-title">New games</h2>
+      <div class="new-games-list">
+        <article class="featured-game">
+          <img class="new-game-thumb" src="./games/autumn-equation/assets/comics/clock-1.webp" alt="" loading="lazy" width="120" height="120">
+          <div><h3>The Autumn Equation</h3><p>Geometry · Patterns · Seasonal cycles</p><p>Restore the Great Seasonal Clock with Olivia and Trevor.</p>
+            <a class="game-button" href="./games/autumn-equation/">Play The Autumn Equation</a>
+          </div>
+        </article>
+        <div class="game-library">
+          <article class="game-card">
+            <span class="game-icon" aria-hidden="true">📡</span>
+            <div><span class="game-tag">NEW TO THE MISSION?</span><h3>Portal Protocol</h3>
+            <p>Follow the mysterious transmissions. Solve the clues and discover how the adventure began.</p>
+            <a class="game-button" href="https://celestinecodeamor.com/portal-potocol">Start Portal Protocol</a></div>
+          </article>
+          <article class="game-card">
+            <span class="game-icon" aria-hidden="true">👻</span>
+            <div><span class="game-tag">THE SUCCESSOR BREACH</span><h3>Choose Your Path</h3>
+            <p>Enter Shape Land with Olivia and Trevor. Choose your twin, solve the Majestic Mirror Maze, and collect magical sigils to unlock real-world discoveries.</p>
+            <a class="game-button" href="./games/mystical-box/">Enter Choose Your Path</a></div>
+          </article>
+          <article class="game-card">
+            <span class="game-icon" aria-hidden="true">🏰</span>
+            <div><span class="game-tag">MYSTICAL BOX · STORY PREVIEW</span><h3>The Overseer's Portal Pursuit</h3>
+            <p>Catch four mischievous ghosts, uncover their secrets, and seal the mysterious portal. The adventure continues!</p>
+            <p class="game-preview">Preview only. Official Ghost Hunter giveaway qualification is not yet active.</p>
+            <a class="game-button" href="./games/portal-pursuit/">Play Portal Pursuit</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <footer class="library-footer">More adventures are coming to Me❤️Me.</footer>
   </main>
-  
-  <script src="../shared/reading-levels.js" defer></script>
-  
-
-
+</div>
+<script src="../shared/reading-levels.js" defer></script>
 <script>
 /* MeHeartMe → Portal Protocol reading transfer v1.2 */
 (function () {
@@ -402,10 +134,8 @@ a:focus-visible {
 </script>
 
 
-<!-- Me❤️Me Shared Seasonal Color Engine -->
+
 <script src="../shared/seasonal-hero-config.js"></script>
 <script src="../shared/seasonal-hero.js"></script>
-
-
 </body>
 </html>
