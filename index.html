@@ -655,7 +655,8 @@
 </script>
 <!-- SHAPESCIENTIST FEATURED SHORT -->
 
-<section class="featured-event" id="shapescientist-preview">
+<section class="featured-event"
+  id="shapescientist-preview" hidden>
 
   <h2>Discover ShapeScientist!</h2>
 
@@ -664,31 +665,78 @@
     Take a sneak peek at your next adventure!
   </p>
 
-  <div style="
+  <div id="shapescientist-video" style="
     width: 100%;
     max-width: 340px;
     aspect-ratio: 9 / 16;
     margin: 20px auto 0;
   ">
 
-    <iframe
-      src="https://www.youtube-nocookie.com/embed/AJwr4MaDxaE"
-      title="ShapeScientist Gameplay Short"
-      loading="lazy"
-      style="
-        width: 100%;
-        height: 100%;
-        border: 0;
-        border-radius: 16px;
-      "
-      allow="encrypted-media; picture-in-picture; fullscreen"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
+    <template id="shapescientist-template">
+
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/AJwr4MaDxaE"
+        title="ShapeScientist Gameplay Short"
+        loading="lazy"
+        style="
+          width: 100%;
+          height: 100%;
+          border: 0;
+          border-radius: 16px;
+        "
+        allow="encrypted-media; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+
+    </template>
 
   </div>
 
 </section>
+
+<script>
+(() => {
+  const panel = document.getElementById("shapescientist-preview");
+  const slot = document.getElementById("shapescientist-video");
+  const template = document.getElementById("shapescientist-template");
+
+  const start = Date.parse("2026-12-25T05:00:00Z");
+  const end = Date.parse("2027-02-01T05:00:00Z");
+
+  function updateShapeScientistPreview() {
+    const now = Date.now();
+    const active = now >= start && now < end;
+    const player = slot.querySelector("iframe");
+
+    if (active) {
+      if (!player) {
+        slot.appendChild(template.content.cloneNode(true));
+      }
+      panel.hidden = false;
+    } else {
+      panel.hidden = true;
+      if (player) player.remove();
+    }
+  }
+
+  updateShapeScientistPreview();
+
+  setInterval(updateShapeScientistPreview, 1000);
+
+  document.addEventListener(
+    "visibilitychange", updateShapeScientistPreview
+  );
+
+  window.addEventListener(
+    "pageshow", updateShapeScientistPreview
+  );
+
+  window.addEventListener(
+    "focus", updateShapeScientistPreview
+  );
+})();
+</script>
     <section class="featured-event" id="events">
 
       <div class="eyebrow">
