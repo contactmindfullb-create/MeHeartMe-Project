@@ -1265,16 +1265,16 @@ const palettes = {
   specials:["#fae9e9","#512d39","#965468","#fff8f9","#e9b7c3"]
 };
 const shows = [
- {id:"daycare-diaries",title:"Daycare Diaries",sub:"Discovery time",icon:"🌈",theme:"daycare",description:"Discover, play and learn with the twins at daycare.",empty:"New episodes are coming soon.",episodes:[],learn:true},
- {id:"mystery-box",title:"Mystery Box",sub:"Animated adventures",icon:"✨",theme:"mystery",description:"Follow Olivia and Trevor into a world of discovery and imagination.",empty:"New episodes are coming soon.",episodes:[]},
+ {id:"daycare-diaries",title:"Daycare Diaries",sub:"Discovery time",icon:"🌈",theme:"daycare",description:"Discover, play and learn with the twins at daycare.",episodes:[{id:"daycare-playlist",title:"Daycare Diaries playlist",label:"Full playlist",playlist:"PLKMZW-z54Vpg"}],learn:true},
+ {id:"mystery-box",title:"Mystery Box",sub:"Animated adventures",icon:"✨",theme:"mystery",description:"Follow Olivia and Trevor into a world of discovery and imagination.",episodes:[{id:"mystery-playlist",title:"Mystery Box playlist",label:"Full playlist",playlist:"PLG-LDOjRYVVk"}]},
  {id:"start-adventure",title:"The Successor Breach",sub:"Twin Paths",icon:"🌀",theme:"mystery",description:"The Portal Protocol was completed. Five keys were recovered. The connection should have been secure. Follow the Overseer's twin successors as a dinner treaty becomes an unexpected journey between worlds.",story:true,episodes:[
  {id:"the-dream",title:"The Dream",label:"Opening chapter",video:"usP_ZPaDcuE",description:"Before the breach, there was a warning. Something was already moving through the connection."},
  {id:"chapter-1",title:"Dinner Treaty Mission",label:"Chapter 1",video:"5kYc3z6sI2A",vertical:true,description:"The twins investigate whether the Overseer — their mom — is honoring their surprise-for-dinner treaty. What they find changes everything."},
  {id:"chapter-2",title:"The Warning",label:"Chapter 2",video:"G0QfgFz5wDE",vertical:true,description:"The investigation leads to a talk with Mom, who gives a warning that pulls them into something far bigger than their mission."},
  {id:"chapter-3",title:"The Breach",label:"Chapter 3",video:"PxhGGfbeK04",vertical:true,description:"The twins race between worlds. Ghostly figures enter the connection, and no one knows where they are going."},
  {id:"shape-land-arrival",title:"Shape Land Arrival",label:"Final chapter",video:"YDz9CC9gkVA",vertical:true,description:"The twins have landed in Shape Land. Something followed them here. Knight or Ninja Princess? Continue the adventure in Play."}]},
- {id:"color-with-me",title:"Color With Me",sub:"Creative learning",icon:"🎨",theme:"color",description:"Explore shapes, colors and creativity.",episodes:[{id:"color-playlist",title:"Color With Me collection",label:"Full playlist",playlist:"PLJVhRlKb1BIQ"}]},
- {id:"fun-with-science",title:"Fun with Science & Shapes",sub:"Science shows",icon:"🔬",theme:"science",description:"Experiments, shapes and discoveries for curious young explorers.",empty:"New episodes are coming soon.",episodes:[]},
+ {id:"color-with-me",title:"Color With Me",sub:"Creative learning",icon:"🎨",theme:"color",description:"Explore shapes, colors and creativity.",episodes:[{id:"color-playlist",title:"Color With Me Shapes collection",label:"Full playlist",playlist:"PLJVhRlKb1BIQ"}]},
+ {id:"fun-with-science",title:"Fun with Science & Shapes",sub:"Science shows",icon:"🔬",theme:"science",description:"Experiments, shapes and discoveries for curious young explorers.",episodes:[{id:"science-playlist",title:"Fun with Science & Shapes playlist",label:"Full playlist",playlist:"PLCEjMhD26kx0"}]},
  {id:"virtual-event",title:"ShapeScientist",sub:"Game tutorials",icon:"⭐",theme:"tutorial",description:"Enter Shape World and discover how to play ShapeScientist.",episodes:[{id:"shape-scientist-level-1",title:"How to Play ShapeScientist",label:"Level 1 tutorial",video:"XD2ohxepO-Y"}]},
  {id:"event-specials",title:"Event Specials",sub:"Seasonal stories",icon:"🎁",theme:"specials",description:"Seasonal stories, character shorts and special adventures from Me❤️Me.",empty:"More specials are coming soon.",episodes:[]}
 ];
@@ -1290,8 +1290,8 @@ function presentPlayer(){
  const slot=make("div","player-placeholder"+(activeShow.theme==="daycare"?" daycare":""));
  const inner=make("div");
  inner.append(make("strong","",activeEpisode?.title||activeShow.title));
- inner.append(make("p","",activeEpisode?"Ready to watch? Load the video when you're ready.":activeShow.empty||"Episodes coming soon."));
- if(activeEpisode){const btn=make("button","room-button","▶ Load video");btn.type="button";btn.addEventListener("click",loadPlayer);inner.append(btn)}
+ inner.append(make("p","",activeEpisode?(activeEpisode.playlist?"Load the playlist to choose an episode.":"Ready to watch? Load the video when you're ready."):activeShow.empty||"Episodes coming soon."));
+ if(activeEpisode){const btn=make("button","room-button",activeEpisode.playlist?"▶ Load playlist":"▶ Load video");btn.type="button";btn.addEventListener("click",loadPlayer);inner.append(btn)}
  slot.append(inner);player.append(slot);
 }
 function loadPlayer(){
@@ -1353,7 +1353,7 @@ function selectShow(id,episodeId){
 function selectEpisode(id,focusPlayer=false){
  const item=activeShow.episodes.find(e=>e.id===id);if(!item)return;
  activeEpisode=item;presentPlayer();renderEpisodes();renderDetails();
- byId("channel-status").textContent=item.title+" selected. Load the video to watch.";
+ byId("channel-status").textContent=item.title+" selected. Load the "+(item.playlist?"playlist":"video")+" to watch.";
  if(focusPlayer){player.querySelector("button")?.focus()}else{episodeList.querySelector('[data-episode="'+item.id+'"]')?.focus()}
 }
 byId("close-player").addEventListener("click",()=>{presentPlayer();player.querySelector("button")?.focus()});
