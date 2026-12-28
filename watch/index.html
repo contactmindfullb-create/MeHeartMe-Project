@@ -1154,14 +1154,14 @@ button:focus-visible {
 .room-intro{margin:10px 0 24px!important;max-width:65ch;line-height:1.55}
 .room-heading{display:flex;gap:14px;align-items:center}
 .room-stamp{width:58px;height:58px;flex:none;background:var(--room-card);border:1px solid var(--room-edge);display:grid;place-items:center;border-radius:16px;font-size:32px}
-.player{background:#241e2b;border-radius:18px;overflow:hidden;aspect-ratio:16/9;color:#fff;display:grid;place-items:center}
+.player{width:100%;min-width:0;grid-template-columns:minmax(0,1fr);min-height:220px;background:#241e2b;border-radius:18px;overflow:hidden;aspect-ratio:16/9;color:#fff;display:grid;place-items:center}
 .player.vertical{aspect-ratio:9/16;max-height:620px;width:min(100%,349px);margin:auto}
-.player iframe{display:block;border:0;width:100%;height:100%;grid-area:1/1}
-.player-placeholder{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:24px;position:relative;isolation:isolate;background:radial-gradient(circle at 20% 20%,#ffffff18,transparent 45%),linear-gradient(135deg,#302438,#14101e)}
+.player iframe{min-width:0;display:block;border:0;width:100%;height:100%;grid-area:1/1}
+.player-placeholder{width:100%;height:100%;min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;position:relative;isolation:isolate;background:radial-gradient(circle at 20% 20%,#ffffff18,transparent 45%),linear-gradient(135deg,#302438,#14101e)}
 .player-placeholder.daycare{background:linear-gradient(120deg,#f9e9a8,#fff7d9);color:#47351f}
 .player-placeholder.daycare:before,.player-placeholder.daycare:after{content:"";position:absolute;z-index:-1;width:clamp(60px,13vw,150px);aspect-ratio:1;border-radius:30%;background:#a4d4c7;transform:rotate(-18deg);left:5%;bottom:8%;opacity:.55}
 .player-placeholder.daycare:after{background:#eb9e86;left:auto;right:6%;top:8%;border-radius:50%;transform:none}
-.player-placeholder strong{font-size:clamp(20px,4vw,32px);line-height:1.1;display:block}
+.player-placeholder>div{min-width:0;max-width:100%;overflow-wrap:anywhere}.player-placeholder strong{font-size:clamp(20px,4vw,32px);line-height:1.1;display:block}
 .player-placeholder p{margin:10px auto!important;max-width:35ch;font-size:14px;line-height:1.45}
 .room-button{font:inherit;font-weight:800;min-height:44px;padding:10px 16px;border:1px solid var(--room-edge);border-radius:10px;background:var(--room-card);color:var(--room-ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .room-button.primary{color:#fff;background:#4e326f;border-color:#4e326f}
@@ -1195,9 +1195,10 @@ button:focus-visible {
 .caregiver{margin-top:20px}
 .caregiver h4{margin:0 0 12px;font-size:17px}
 .shipping-note{font-size:13px;line-height:1.5;margin:13px 0 0!important}
+.choose-show-jump{display:none;margin:0 0 12px}
 .channel-room [hidden]{display:none!important}
 .channel-empty{background:var(--room-card);border:1px dashed var(--room-edge);border-radius:12px;padding:16px}
-@media(max-width:720px){.channel-layout{grid-template-columns:1fr;gap:14px}.channel-menu{position:static}.show-list{grid-template-columns:repeat(2,minmax(0,1fr))}.show-choice{grid-template-columns:36px minmax(0,1fr);gap:7px;padding:7px;min-height:70px}.show-mark{width:36px;height:36px;font-size:20px}.show-choice strong{font-size:13px}.show-choice small{font-size:11px}.watch-hero{padding:24px 0}.channel-room{padding:16px;border-radius:18px}.player-placeholder{padding:17px}.free-card{grid-template-columns:1fr}.player-placeholder p{font-size:12px}.player-placeholder strong{font-size:22px}}
+@media(max-width:720px){.choose-show-jump{display:inline-flex}.channel-layout{grid-template-columns:1fr;gap:14px}.channel-menu{position:static}.show-list{grid-template-columns:repeat(2,minmax(0,1fr))}.show-choice{grid-template-columns:36px minmax(0,1fr);gap:7px;padding:7px;min-height:70px}.show-mark{width:36px;height:36px;font-size:20px}.show-choice strong{font-size:13px}.show-choice small{font-size:11px}.watch-hero{padding:24px 0}.channel-room{padding:16px;border-radius:18px}.player-placeholder{padding:17px}.free-card{grid-template-columns:1fr}.player-placeholder p{font-size:12px}.player-placeholder>div{min-width:0;max-width:100%;overflow-wrap:anywhere}.player-placeholder strong{font-size:22px}}
 @media(max-width:340px){.show-list{grid-template-columns:1fr}.player{aspect-ratio:4/3}}
 
   </style>
@@ -1223,6 +1224,7 @@ button:focus-visible {
     <section class="channel-room" id="channel-room" aria-labelledby="room-title">
       <div class="room-heading"><div class="room-stamp" aria-hidden="true" id="room-icon">🌈</div><h2 class="room-name" id="room-title">Daycare Diaries</h2></div>
       <p class="room-intro" id="room-intro"></p>
+      <a class="room-button choose-show-jump" href="#categories">Choose another show</a>
       <div class="player" id="player"></div>
       <p class="player-note" id="player-note" hidden>Videos are hosted on YouTube. Loading a video connects to YouTube, which may show recommendations or ads.</p>
       <div class="player-actions" id="player-actions" hidden><button type="button" class="room-button" id="close-player">Close video</button></div>
@@ -1265,16 +1267,16 @@ const palettes = {
   specials:["#fae9e9","#512d39","#965468","#fff8f9","#e9b7c3"]
 };
 const shows = [
- {id:"daycare-diaries",title:"Daycare Diaries",sub:"Discovery time",icon:"🌈",theme:"daycare",description:"Discover, play and learn with the twins at daycare.",episodes:[{id:"daycare-playlist",title:"Daycare Diaries playlist",label:"Full playlist",playlist:"PLKMZW-z54Vpg"}],learn:true},
- {id:"mystery-box",title:"Mystery Box",sub:"Animated adventures",icon:"✨",theme:"mystery",description:"Follow Olivia and Trevor into a world of discovery and imagination.",episodes:[{id:"mystery-playlist",title:"Mystery Box playlist",label:"Full playlist",playlist:"PLG-LDOjRYVVk"}]},
+ {id:"daycare-diaries",title:"Daycare Diaries",sub:"Discovery time",icon:"🌈",theme:"daycare",description:"Discover, play and learn with the twins at daycare.",episodes:[{"id":"daycare-episode-1","title":"Daycare Diaries","label":"4:48","video":"9uWVuiOsRD4"},{id:"daycare-playlist",title:"Daycare Diaries playlist",label:"Full playlist",playlist:"PLKMZW-z54Vpg"}],learn:true},
+ {id:"mystery-box",title:"Mystery Box",sub:"Animated adventures",icon:"✨",theme:"mystery",description:"Follow Olivia and Trevor into a world of discovery and imagination.",episodes:[{"id":"mystery-dream","title":"The Successor Breach — The Dream","label":"1:41","video":"hzpWVbmDN5g"},{"id":"mystery-treaty","title":"Sneaky Treaty","label":"1:52","video":"KKDfMG0Ex3Y"},{"id":"mystery-warning","title":"Successor Breach — The Warning","label":"1:39","video":"G0QfgFz5wDE"},{"id":"mystery-breach","title":"Successor Breach — The Breach","label":"3:11","video":"PxhGGfbeK04"},{"id":"mystery-arrival","title":"Arrival to Shape Lands","label":"4:24","video":"YDz9CC9gkVA"},{"id":"mystery-priorities","title":"Matter of Priorities","label":"3:21","video":"FVwKTYqycyg"},{id:"mystery-playlist",title:"Mystery Box playlist",label:"Full playlist",playlist:"PLG-LDOjRYVVk"}]},
  {id:"start-adventure",title:"The Successor Breach",sub:"Twin Paths",icon:"🌀",theme:"mystery",description:"The Portal Protocol was completed. Five keys were recovered. The connection should have been secure. Follow the Overseer's twin successors as a dinner treaty becomes an unexpected journey between worlds.",story:true,episodes:[
  {id:"the-dream",title:"The Dream",label:"Opening chapter",video:"usP_ZPaDcuE",description:"Before the breach, there was a warning. Something was already moving through the connection."},
  {id:"chapter-1",title:"Dinner Treaty Mission",label:"Chapter 1",video:"5kYc3z6sI2A",vertical:true,description:"The twins investigate whether the Overseer — their mom — is honoring their surprise-for-dinner treaty. What they find changes everything."},
  {id:"chapter-2",title:"The Warning",label:"Chapter 2",video:"G0QfgFz5wDE",vertical:true,description:"The investigation leads to a talk with Mom, who gives a warning that pulls them into something far bigger than their mission."},
  {id:"chapter-3",title:"The Breach",label:"Chapter 3",video:"PxhGGfbeK04",vertical:true,description:"The twins race between worlds. Ghostly figures enter the connection, and no one knows where they are going."},
  {id:"shape-land-arrival",title:"Shape Land Arrival",label:"Final chapter",video:"YDz9CC9gkVA",vertical:true,description:"The twins have landed in Shape Land. Something followed them here. Knight or Ninja Princess? Continue the adventure in Play."}]},
- {id:"color-with-me",title:"Color With Me",sub:"Creative learning",icon:"🎨",theme:"color",description:"Explore shapes, colors and creativity.",episodes:[{id:"color-playlist",title:"Color With Me Shapes collection",label:"Full playlist",playlist:"PLJVhRlKb1BIQ"}]},
- {id:"fun-with-science",title:"Fun with Science & Shapes",sub:"Science shows",icon:"🔬",theme:"science",description:"Experiments, shapes and discoveries for curious young explorers.",episodes:[{id:"science-playlist",title:"Fun with Science & Shapes playlist",label:"Full playlist",playlist:"PLCEjMhD26kx0"}]},
+ {id:"color-with-me",title:"Color With Me",sub:"Creative learning",icon:"🎨",theme:"color",description:"Explore shapes, colors and creativity.",episodes:[{"id":"color-note","title":"A Note from MeHeartMe","label":"1:01","video":"0es5haWrF3o"},{"id":"color-circle","title":"Learn Shapes: Circle","label":"6:43","video":"hzYEEOyEIH0"},{"id":"color-pentagon","title":"Learn Shapes: Pentagon","label":"9:23","video":"ZxGD26rWGtQ"},{"id":"color-unboxing","title":"Unboxing of Color With Me Shapes","label":"4:01","video":"gXrdpOJOxG0"},{"id":"color-cube","title":"Learn Shapes: Cube","label":"16 min","video":"mZSOvPWHAA0"},{"id":"color-diamond","title":"Learn Shapes: Diamond","label":"9:41","video":"f4D9CnjzXn0"},{"id":"color-triangle","title":"Learn Shapes: Triangle","label":"7:32","video":"MkHDn6Bgkfc"},{"id":"color-trapezoid","title":"Learn Shapes: Trapezoid","label":"7:18","video":"ez0Xo2ilGXA"},{"id":"color-heart","title":"Learn Shapes: Heart","label":"10:01","video":"A-938DPRzNk"},{"id":"color-asmr","title":"ASMR: Coloring, Drawing, Shapes, Sleep","label":"30 min","video":"TbIyJYlG62I"},{"id":"color-august","title":"August 29, 2026","label":"0:47","video":"ZQCwUoOw4RQ"},{id:"color-playlist",title:"Color With Me Shapes collection",label:"Full playlist",playlist:"PLJVhRlKb1BIQ"}]},
+ {id:"fun-with-science",title:"Fun with Science & Shapes",sub:"Science shows",icon:"🔬",theme:"science",description:"Experiments, shapes and discoveries for curious young explorers.",episodes:[{"id":"science-states","title":"Fun with Science: States of Matter","label":"7:01","video":"zAaSxE8-Dhk"},{id:"science-playlist",title:"Fun with Science & Shapes playlist",label:"Full playlist",playlist:"PLCEjMhD26kx0"}]},
  {id:"virtual-event",title:"ShapeScientist",sub:"Game tutorials",icon:"⭐",theme:"tutorial",description:"Enter Shape World and discover how to play ShapeScientist.",episodes:[{id:"shape-scientist-level-1",title:"How to Play ShapeScientist",label:"Level 1 tutorial",video:"XD2ohxepO-Y"}]},
  {id:"event-specials",title:"Event Specials",sub:"Seasonal stories",icon:"🎁",theme:"specials",description:"Seasonal stories, character shorts and special adventures from Me❤️Me.",empty:"More specials are coming soon.",episodes:[]}
 ];
@@ -1317,7 +1319,7 @@ function renderMenu(){
  btn.setAttribute("aria-pressed",String(show===activeShow));
  const mark=make("span","show-mark",show.icon);mark.setAttribute("aria-hidden","true");mark.style.setProperty("--mark",palettes[show.theme][0]);
  const label=make("span");label.append(make("strong","",show.title),make("small","",show.sub));
- btn.append(mark,label);btn.addEventListener("click",()=>{selectShow(show.id);showList.querySelector('[data-show="'+show.id+'"]')?.focus()});showList.append(btn);
+ btn.append(mark,label);btn.addEventListener("click",()=>{selectShow(show.id);if(matchMedia("(max-width:720px)").matches){room.scrollIntoView({block:"start",behavior:"instant"});byId("room-title").setAttribute("tabindex","-1");byId("room-title").focus({preventScroll:true})}else showList.querySelector('[data-show="'+show.id+'"]')?.focus()});showList.append(btn);
  });
 }
 function renderEpisodes(){
@@ -1327,7 +1329,7 @@ function renderEpisodes(){
  activeShow.episodes.forEach(item=>{
   const btn=make("button","episode-choice");btn.type="button";btn.dataset.episode=item.id;btn.setAttribute("aria-pressed",String(item===activeEpisode));
   const mark=make("span","episode-icon",item.playlist?"▤":"▶");mark.setAttribute("aria-hidden","true");
-  btn.append(mark,make("strong","",item.title),make("small","",item.label));btn.addEventListener("click",()=>selectEpisode(item.id));episodeList.append(btn);
+  btn.append(mark,make("strong","",item.title),make("small","",item.label));btn.addEventListener("click",()=>{selectEpisode(item.id,true);player.scrollIntoView({block:"nearest",behavior:"instant"})});episodeList.append(btn);
  });
 }
 function renderDetails(){
@@ -1339,7 +1341,8 @@ function renderDetails(){
   else{const link=make("a","room-button primary","Enter Play →");link.href="../play/";next.append(link)}
   next.hidden=false;
  }
- if(activeEpisode?.playlist){const link=make("a","room-button","View full playlist on YouTube");link.href="https://www.youtube.com/playlist?list="+encodeURIComponent(activeEpisode.playlist);link.target="_blank";link.rel="noopener noreferrer";next.append(link);next.hidden=false}
+ const playlist=activeShow.episodes.find(e=>e.playlist)?.playlist;
+ if(playlist){const link=make("a","room-button","View full playlist on YouTube");link.href="https://www.youtube.com/playlist?list="+encodeURIComponent(playlist);link.target="_blank";link.rel="noopener noreferrer";next.append(link);next.hidden=false}
 }
 function selectShow(id,episodeId){
  const selected=shows.find(show=>show.id===id);if(!selected)return;
