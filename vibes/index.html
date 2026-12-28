@@ -293,6 +293,30 @@
 
       <div class="song-grid" id="song-grid">
 
+        <article class="song" data-genre="rnb" data-added="2026-12-28">
+          <div class="song-icon" aria-hidden="true">🎵</div>
+          <h3>I Am Light</h3>
+          <p class="artist">India.Arie · 2013</p>
+          <p class="theme">Self-worth · Emotional healing</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="pop" data-added="2026-12-28">
+          <div class="song-icon" aria-hidden="true">✨</div>
+          <h3>Unwritten</h3>
+          <p class="artist">Natasha Bedingfield · 2004</p>
+          <p class="theme">Individuality · New beginnings</p>
+          <div class="player-slot"></div>
+        </article>
+
+        <article class="song" data-genre="hiphop" data-added="2026-12-28">
+          <div class="song-icon" aria-hidden="true">🎤</div>
+          <h3>Coming In Hot</h3>
+          <p class="artist">Andy Mineo &amp; Lecrae · 2018</p>
+          <p class="theme">Confidence · Ambition</p>
+          <div class="player-slot"></div>
+        </article>
+
         <article class="song" data-genre="rnb">
           <div class="song-icon"
                aria-hidden="true">🪐</div>
@@ -663,7 +687,7 @@
 
   <script>
     // Deferred playback. Unconfirmed recordings remain unavailable.
-    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c","Counting Stars":"hT_nvWreIhg","Believer":"7wtfhZwyrcc","Best Day of My Life":"Y66j_BUCBMY","Great Days":"UztXN2rKQNc","Comedy":"D_Oyplmhhv0","Gurenge":"x1FV6IrjZCY","One Man Can Change the World":"GBVotNefYME","Hall of Fame":"mk48xRzuNvA","Angel":"1F76N2R3P9E","Underneath the Tree":"YfF10ow4YEo","Like It's Christmas":"tIyE3IrC7r0","This Christmas":"6ltHs-KLjTc","Santa Tell Me":"nlR0MkrRklg","Mistletoe":"LUjn3RpkcKY","Christmas Tree":"q-6c3YorjmQ","Merry Christmas, Happy Holidays":"wKj92352UAE","Give Love on Christmas Day":"7M62UmK2jc4","Sleigh Ride":"DkXIJe8CaIc","Shake Up Christmas":"J-8VCL4uSUc"};
+    const videoIds = {"Saturn":"V2G8ESoDXm8","The Other Side":"C5RrNaCfUXE","Suzume":"Xs0Lxif1u9E","Mixed Nuts":"CbH2F0kXgTY","Bling-Bang-Bang-Born":"5NzfqW_Yt6Y","Don't Worry, Be Happy":"d-diB65scQU","The Sign":"iqu132vTl5Y","You Gotta Be":"WRUwSk9UTrA","Crash and Burn":"W60IPexop30","Iris":"NdYWuo9OFAw","Happy":"ZbZSe6N_BXs","No Matter What":"i4PBgi-pK-c","NO L's":"00GzIlGwfUY","Rain On Me":"-_0aCkw5NMQ","War":"Hcfd9oJZd1E","Golden":"yebNIHKAC4A","Reborn":"_fpq0STLw24","In Your Eyes":"e8GxfQ3IeCU","Mona Lisa Smile":"DLlerFojZ9w","Better":"x3bfa3DZ8JM","Count on Me":"6k8cpUkKK4c","Counting Stars":"hT_nvWreIhg","Believer":"7wtfhZwyrcc","Best Day of My Life":"Y66j_BUCBMY","Great Days":"UztXN2rKQNc","Comedy":"D_Oyplmhhv0","Gurenge":"x1FV6IrjZCY","One Man Can Change the World":"GBVotNefYME","Hall of Fame":"mk48xRzuNvA","Angel":"1F76N2R3P9E","Underneath the Tree":"YfF10ow4YEo","Like It's Christmas":"tIyE3IrC7r0","This Christmas":"6ltHs-KLjTc","Santa Tell Me":"nlR0MkrRklg","Mistletoe":"LUjn3RpkcKY","Christmas Tree":"q-6c3YorjmQ","Merry Christmas, Happy Holidays":"wKj92352UAE","Give Love on Christmas Day":"7M62UmK2jc4","Sleigh Ride":"DkXIJe8CaIc","Shake Up Christmas":"J-8VCL4uSUc","I Am Light":"ism8dBjxKvc","Unwritten":"b7k0a5hYnSI","Coming In Hot":"N2mqbhpSfdg"};
     let activeSlot = null;
     function closePlayer() {
       if (activeSlot) {
@@ -716,7 +740,10 @@
       const monday = new Date(today);
       monday.setUTCDate(today.getUTCDate() - (today.getUTCDay()+6)%7);
       const added = song.dataset.added || "";
-      return added >= monday.toISOString().slice(0,10) && added <= today.toISOString().slice(0,10);
+      // One-time carryover: retain last week’s additions through January 3.
+      const weekStart = monday.toISOString().slice(0,10);
+      const windowStart = weekStart === "2026-12-28" ? "2026-12-21" : weekStart;
+      return added >= windowStart && added <= today.toISOString().slice(0,10);
     }
     const emptyMessage =
       document.getElementById("empty-message");
