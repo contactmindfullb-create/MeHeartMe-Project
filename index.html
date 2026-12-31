@@ -546,7 +546,90 @@
   }
 }
 
-  </style>
+  
+/* New Year's temporary celebration — scoped to the homepage countdown. */
+#countdown-container[hidden],
+#countdown-container .countdown[hidden],
+#countdown-container [hidden] { display: none !important; }
+#countdown-container .new-year-ball-drop {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 360px);
+  margin: 8px auto 18px;
+  padding: 14px 12px 10px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 100%, #465c8b 0%, #17253e 50%, #111b2d 100%);
+  color: #fff;
+}
+.new-year-ball-drop .drop-track {
+  position: relative;
+  height: 128px;
+  margin: 0 auto;
+  width: 60px;
+}
+.new-year-ball-drop .drop-track::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 50%;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(#9db0c7, #f9dc91);
+  transform: translateX(-50%);
+}
+.new-year-ball-drop .drop-ball {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #fff6d7;
+  background: radial-gradient(circle at 30% 25%, #fff 0%, #fff3c2 17%, #f2d47d 38%, #a77b39 78%);
+  box-shadow: 0 0 18px #ffdc88b3;
+  transform: translate(-50%, var(--ball-travel, 0px));
+  transition: transform 1s linear;
+}
+.new-year-ball-drop .drop-caption {
+  font-size: .82rem;
+  margin: 10px 0 0;
+  color: #fbeaba;
+}
+#countdown-container .new-year-celebration {
+  position: relative;
+  z-index: 2;
+  padding: 20px 8px 24px;
+  color: #fff7d9;
+  background: radial-gradient(ellipse at center, #2c4368, #131d30 75%);
+  border-radius: 18px;
+}
+.new-year-celebration .new-year-stars {
+  color: #ffe4a0;
+  letter-spacing: .55em;
+  font-size: clamp(1rem, 5vw, 1.7rem);
+}
+.new-year-celebration .new-year-year {
+  display: block;
+  margin: 10px 0;
+  font-size: clamp(3rem, 19vw, 8rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: .025em;
+  color: #ffe3a0;
+  text-shadow: 0 3px 0 #997241, 0 0 22px #ffe9ac55;
+}
+.new-year-celebration .new-year-message {
+  margin: 8px 0 0;
+  font-size: clamp(1.1rem, 5vw, 2rem);
+  font-weight: bold;
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-ball-drop .drop-ball {
+    transition: none;
+    transform: translate(-50%, 0) !important;
+  }
+}
+
+</style>
 </head>
 
 
@@ -762,13 +845,23 @@
 
 
 
-      <div id="countdown-container">
+      <div id="countdown-container" hidden>
 
-        <div class="countdown-title">
+        <div class="countdown-title" id="countdown-title">
           SOMETHING EXCITING IS COMING!
         </div>
+        <div class="new-year-ball-drop" id="new-year-ball-drop" hidden>
+          <div class="drop-track" aria-hidden="true"><div class="drop-ball" id="new-year-ball"></div></div>
+          <p class="drop-caption">The ball drops during the final minute! Midnight Eastern Time.</p>
+        </div>
+        <div class="new-year-celebration" id="new-year-celebration" hidden>
+          <div class="new-year-stars" aria-hidden="true">✦ ★ ✦ ★ ✦</div>
+          <span class="new-year-year">2027</span>
+          <p class="new-year-message">Happy New Year!</p>
+          <p>From all of us at Me❤️Me</p>
+        </div>
 
-        <div class="countdown">
+        <div class="countdown" id="countdown-digits">
 
           <div class="time-box">
             <span class="time-number" id="days">21</span>
@@ -910,95 +1003,69 @@ document.getElementById("visitors-detected").textContent =
 document.getElementById("next-transmission").textContent =
   trackerSettings.nextTransmission;
   
+    // All boundaries use explicit EST offsets (America/New_York in Jan/Feb).
+    // New Year is a one-time 2026–27 celebration, independent of seasonal art.
     const eventSettings = {
-
       countdownEnabled: true,
-
-      /*
-        For our first test, the countdown starts
-        at 3 weeks and 4 days from the moment
-        this version loads.
-
-        We'll replace this with the actual event
-        date once we're ready.
-      */
-
-       eventDate: "2026-12-19T12:00:00"
-
+      newYearStarts: Date.parse("2026-12-31T00:00:00-05:00"),
+      newYearMidnight: Date.parse("2027-01-01T00:00:00-05:00"),
+      newYearEnds: Date.parse("2027-01-02T00:00:00-05:00"),
+      eventDate: Date.parse("2027-02-07T00:00:00-05:00"),
+      eventTitle: "COUNTDOWN TO OLIVIA’S SELF CARE SURPRISE"
     };
 
+    const countdownContainer = document.getElementById("countdown-container");
+    const countdownTitle = document.getElementById("countdown-title");
+    const countdownDigits = document.getElementById("countdown-digits");
+    const ballDrop = document.getElementById("new-year-ball-drop");
+    const ball = document.getElementById("new-year-ball");
+    const celebration = document.getElementById("new-year-celebration");
 
-    const countdownContainer =
-      document.getElementById("countdown-container");
+    function updateCountdown() {
+      const now = Date.now();
+      const isNewYearCountdown = now >= eventSettings.newYearStarts &&
+        now < eventSettings.newYearMidnight;
+      const isCelebration = now >= eventSettings.newYearMidnight &&
+        now < eventSettings.newYearEnds;
+      const isNextCountdown = now >= eventSettings.newYearEnds &&
+        now < eventSettings.eventDate;
+      const visible = eventSettings.countdownEnabled &&
+        (isNewYearCountdown || isCelebration || isNextCountdown);
 
+      countdownContainer.hidden = !visible;
+      ballDrop.hidden = !eventSettings.countdownEnabled || !isNewYearCountdown;
+      celebration.hidden = !eventSettings.countdownEnabled || !isCelebration;
+      countdownTitle.hidden = !visible || isCelebration;
+      countdownDigits.hidden = !visible || isCelebration;
+      if (!visible || isCelebration) return;
 
-    if (!eventSettings.countdownEnabled) {
-
-      countdownContainer.style.display = "none";
-
-    } else {
-
-      const targetDate =
-  new Date(eventSettings.eventDate).getTime();
-
-      function updateCountdown() {
-
-        const now = new Date().getTime();
-
-        const distance = targetDate - now;
-
-
-        if (distance <= 0) {
-
-          countdownContainer.style.display = "none";
-          clearInterval(countdownInterval);
-
-          return;
-
-        }
-
-
-        const days =
-          Math.floor(distance / (1000 * 60 * 60 * 24));
-
-        const hours =
-          Math.floor(
-            (distance % (1000 * 60 * 60 * 24)) /
-            (1000 * 60 * 60)
-          );
-
-        const minutes =
-          Math.floor(
-            (distance % (1000 * 60 * 60)) /
-            (1000 * 60)
-          );
-
-        const seconds =
-          Math.floor(
-            (distance % (1000 * 60)) /
-            1000
-          );
-
-
-        document.getElementById("days").textContent =
-          String(days).padStart(2, "0");
-
-        document.getElementById("hours").textContent =
-          String(hours).padStart(2, "0");
-
-        document.getElementById("minutes").textContent =
-          String(minutes).padStart(2, "0");
-
-        document.getElementById("seconds").textContent =
-          String(seconds).padStart(2, "0");
-
+      const target = isNewYearCountdown ? eventSettings.newYearMidnight : eventSettings.eventDate;
+      const remainingMs = target - now;
+      const remaining = Math.max(0, Math.ceil(remainingMs / 1000));
+      countdownTitle.textContent = isNewYearCountdown ?
+        "COUNTDOWN TO 2027" : eventSettings.eventTitle;
+      const values = {
+        days: Math.floor(remaining / 86400),
+        hours: Math.floor(remaining / 3600) % 24,
+        minutes: Math.floor(remaining / 60) % 60,
+        seconds: remaining % 60
+      };
+      for (const [id, value] of Object.entries(values)) {
+        document.getElementById(id).textContent = String(value).padStart(2, "0");
       }
 
-
-      const countdownInterval = setInterval(updateCountdown, 1000);
-      updateCountdown();
-
+      // Position follows the clock, including after reload or tab sleep.
+      if (isNewYearCountdown) {
+        const fraction = Math.min(1, Math.max(0, (60000 - remainingMs) / 60000));
+        ball.style.setProperty("--ball-travel", (fraction * 84).toFixed(2) + "px");
+      }
     }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    document.addEventListener("visibilitychange", updateCountdown);
+    window.addEventListener("pageshow", updateCountdown);
+    window.addEventListener("focus", updateCountdown);
 
   </script>
   
